@@ -219,7 +219,7 @@ class WarmTransferSessionManager:
                 return {
                     "success": False,
                     "state": "no_answer",
-                    "message": "The technician did not answer",
+                    "message": "not_available",  # Generic message - handled by agent
                     "accepted": False
                 }
 
@@ -257,7 +257,7 @@ class WarmTransferSessionManager:
                 return {
                     "success": False,
                     "state": "declined",
-                    "message": "The technician is unable to take the call right now",
+                    "message": "not_available",  # Generic message - handled by agent
                     "accepted": False
                 }
 
@@ -269,7 +269,7 @@ class WarmTransferSessionManager:
             return {
                 "success": False,
                 "state": "error",
-                "message": f"Transfer failed: {str(e)}",
+                "message": "not_available",  # Generic message - handled by agent
                 "accepted": False
             }
 

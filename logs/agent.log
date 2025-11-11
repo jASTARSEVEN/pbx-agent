@@ -1,438 +1,83 @@
-2025-11-07 14:43:06,891 - DEBUG livekit.agents - stream closed {"participant": "tech-236", "source": "SOURCE_MICROPHONE"}
-INFO:session_manager:Cleaning up consultation room
-2025-11-07 14:43:06,898 - INFO session_manager - Cleaning up consultation room
-INFO:session_manager:Technician removed from consultation room
-2025-11-07 14:43:06,903 - INFO session_manager - Technician removed from consultation room
-INFO:session_manager:Returning to customer after failed transfer
-2025-11-07 14:43:06,903 - INFO session_manager - Returning to customer after failed transfer
-DEBUG:livekit.agents:input stream attached
-2025-11-07 14:43:06,957 - DEBUG livekit.agents - input stream attached {"participant": "sip_vodia", "source": "SOURCE_MICROPHONE", "accepted_sources": ["SOURCE_MICROPHONE"]}
-INFO:session_manager:Cleaning up transfer resources
-2025-11-07 14:43:06,957 - INFO session_manager - Cleaning up transfer resources
-INFO:session_manager:Cleanup completed
-2025-11-07 14:43:06,958 - INFO session_manager - Cleanup completed
-INFO:session_manager:Returned to customer successfully
-2025-11-07 14:43:06,958 - INFO session_manager - Returned to customer successfully
-INFO:__mp_main__:Technician accepted - performing cold transfer to extension 236
-2025-11-07 14:43:06,958 - INFO __mp_main__ - Technician accepted - performing cold transfer to extension 236
-ERROR:__mp_main__:Cold transfer failed: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500)
+PS C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent> uv run python livekit_mcp_agent.py dev
+DEBUG:asyncio:Using proactor: IocpProactor
+2025-11-11 13:11:25,239 - DEBUG asyncio - Using proactor: IocpProactor
+DEV:livekit.agents:Watching C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent
+2025-11-11 13:11:25,242 - DEV  livekit.agents - Watching C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent
+DEBUG:asyncio:Using proactor: IocpProactor
+2025-11-11 13:11:29,710 - DEBUG asyncio - Using proactor: IocpProactor
+INFO:livekit.agents:starting worker
+2025-11-11 13:11:29,714 - INFO livekit.agents - starting worker {"version": "1.2.14", "rtc-version": "1.0.13"}
+INFO:livekit.agents:registered worker
+2025-11-11 13:11:29,749 - INFO livekit.agents - registered worker {"id": "AW_srs3wfrMaPJj", "url": "wss://livekit.ctrlaltdel.cc", "region": "", "protocol": 16}
+DEBUG:asyncio:Using proactor: IocpProactor
+2025-11-11 13:12:28,688 - DEBUG asyncio - Using proactor: IocpProactor 
+INFO:livekit.agents:starting worker
+2025-11-11 13:12:28,692 - INFO livekit.agents - starting worker {"version": "1.2.14", "rtc-version": "1.0.13"}
+ERROR:livekit.agents:Error in _read_ipc_task
 Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 750, in initiate_warm_transfer        
-    await job_ctx.api.sip.transfer_sip_participant(
-    ...<5 lines>...
-    )
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\sip_service.py", line 804, in transfer_sip_participant
-    return await self._client.request(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<11 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\twirp_client.py", line 129, in request
-    raise TwirpError(
-    ...<4 lines>...
-    )
-livekit.api.twirp_client.TwirpError: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500)
-2025-11-07 14:43:06,961 - ERROR __mp_main__ - Cold transfer failed: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500) 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 750, in initiate_warm_transfer        
-    await job_ctx.api.sip.transfer_sip_participant(
-    ...<5 lines>...
-    )
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\sip_service.py", line 804, in transfer_sip_participant
-    return await self._client.request(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<11 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\twirp_client.py", line 129, in request
-    raise TwirpError(
-    ...<4 lines>...
-    )
-livekit.api.twirp_client.TwirpError: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500)
-ERROR:__mp_main__:Error in initiate_warm_transfer: I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 750, in initiate_warm_transfer        
-    await job_ctx.api.sip.transfer_sip_participant(
-    ...<5 lines>...
-    )
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\sip_service.py", line 804, in transfer_sip_participant
-    return await self._client.request(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<11 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\twirp_client.py", line 129, in request
-    raise TwirpError(
-    ...<4 lines>...
-    )
-livekit.api.twirp_client.TwirpError: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500)
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\AppData\Local\Programs\Python\Python313\Lib\asyncio\streams.py", line 767, in readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 4 expected bytes
 
-During handling of the above exception, another exception occurred:
+The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 770, in initiate_warm_transfer        
-    raise ToolError("I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?")
-livekit.agents.llm.tool_context.ToolError: I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?
-2025-11-07 14:43:07,196 - ERROR __mp_main__ - Error in initiate_warm_transfer: I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\utils\log.py", line 16, in async_fn_logs        
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\cli\watcher.py", line 120, in _read_ipc_task    
+    msg = await channel.arecv_message(self._pch, proto.IPC_MESSAGES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\ipc\channel.py", line 47, in arecv_message      
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 43, in recv_bytes
+    raise DuplexClosed() from e
+livekit.agents.utils.aio.duplex_unix.DuplexClosed
+2025-11-11 13:12:28,694 - ERROR livekit.agents - Error in _read_ipc_task
 Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 750, in initiate_warm_transfer        
-    await job_ctx.api.sip.transfer_sip_participant(
-    ...<5 lines>...
-    )
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\sip_service.py", line 804, in transfer_sip_participant
-    return await self._client.request(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<11 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\twirp_client.py", line 129, in request
-    raise TwirpError(
-    ...<4 lines>...
-    )
-livekit.api.twirp_client.TwirpError: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500)
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\AppData\Local\Programs\Python\Python313\Lib\asyncio\streams.py", line 767, in readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 4 expected bytes
 
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 770, in initiate_warm_transfer        
-    raise ToolError("I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?")
-livekit.agents.llm.tool_context.ToolError: I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?
-ERROR:livekit.agents:exception occurred while executing tool
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 750, in initiate_warm_transfer        
-    await job_ctx.api.sip.transfer_sip_participant(
-    ...<5 lines>...
-    )
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\sip_service.py", line 804, in transfer_sip_participant
-    return await self._client.request(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<11 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\twirp_client.py", line 129, in request
-    raise TwirpError(
-    ...<4 lines>...
-    )
-livekit.api.twirp_client.TwirpError: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500)
-
-During handling of the above exception, another exception occurred:
+The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 770, in initiate_warm_transfer        
-    raise ToolError("I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?")
-livekit.agents.llm.tool_context.ToolError: I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\generation.py", line 526, in _traceable_fnc_tool
-    val = await function_callable()
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 781, in initiate_warm_transfer        
-    raise ToolError("I'm sorry, but I'm unable to complete the warm transfer. Would you like me to transfer you to Support or leave a message?")
-livekit.agents.llm.tool_context.ToolError: I'm sorry, but I'm unable to complete the warm transfer. Would you like me to transfer you to Support or leave a message?
-2025-11-07 14:43:07,198 - ERROR livekit.agents - exception occurred while executing tool {"function": "initiate_warm_transfer", "speech_id": "speech_acff3b289957"}
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 750, in initiate_warm_transfer        
-    await job_ctx.api.sip.transfer_sip_participant(
-    ...<5 lines>...
-    )
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\sip_service.py", line 804, in transfer_sip_participant
-    return await self._client.request(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<11 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\api\twirp_client.py", line 129, in request
-    raise TwirpError(
-    ...<4 lines>...
-    )
-livekit.api.twirp_client.TwirpError: TwirpError(code=unknown, message=transfer_to must be a valid SIP or TEL URI (sip: or tel:), status=500)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 770, in initiate_warm_transfer        
-    raise ToolError("I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?")
-livekit.agents.llm.tool_context.ToolError: I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\generation.py", line 526, in _traceable_fnc_tool
-    val = await function_callable()
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\livekit_mcp_agent.py", line 781, in initiate_warm_transfer        
-    raise ToolError("I'm sorry, but I'm unable to complete the warm transfer. Would you like me to transfer you to Support or leave a message?")
-livekit.agents.llm.tool_context.ToolError: I'm sorry, but I'm unable to complete the warm transfer. Would you like me to transfer you to Support or leave a message?
-DEBUG:livekit.agents:tools execution completed
-2025-11-07 14:43:07,203 - DEBUG livekit.agents - tools execution completed {"speech_id": "speech_acff3b289957"}
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-2025-11-07 14:43:08,086 - WARNING livekit.agents - failed to publish transcription 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-2025-11-07 14:43:08,343 - WARNING livekit.agents - failed to publish transcription 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-INFO:__mp_main__:State: thinking -> speaking
-2025-11-07 14:43:08,474 - INFO __mp_main__ - State: thinking -> speaking
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-2025-11-07 14:43:08,727 - WARNING livekit.agents - failed to publish transcription 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-2025-11-07 14:43:08,728 - WARNING livekit.agents - failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-2025-11-07 14:43:09,355 - WARNING livekit.agents - failed to publish transcription 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-2025-11-07 14:43:09,356 - WARNING livekit.agents - failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-2025-11-07 14:43:09,843 - WARNING livekit.agents - failed to publish transcription 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-2025-11-07 14:43:09,844 - WARNING livekit.agents - failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-2025-11-07 14:43:10,088 - WARNING livekit.agents - failed to publish transcription 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-2025-11-07 14:43:10,090 - WARNING livekit.agents - failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 427, in capture_text
-    self._writer = await self._create_text_writer()
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 403, in _create_text_writer
-    return await self._room.local_participant.stream_text(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 578, in stream_text
-    await writer._send_header()
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\data_stream.py", line 189, in _send_header
-    raise ConnectionError(cb.send_stream_header.error)
-ConnectionError: engine: connection error: engine is closed
-WARNING:livekit.agents:failed to publish transcription
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-2025-11-07 14:43:10,170 - WARNING livekit.agents - failed to publish transcription 
-Traceback (most recent call last):
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\voice\room_io\_output.py", line 298, in _publish_transcription
-    await self._room.local_participant.publish_transcription(transcription)
-  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\rtc\participant.py", line 285, in publish_transcription
-    raise PublishTranscriptionError(cb.publish_transcription.error)
-livekit.rtc.participant.PublishTranscriptionError: failed to send transcription, room closed: channel closed
-INFO:__mp_main__:State: speaking -> listening
-2025-11-07 14:43:15,421 - INFO __mp_main__ - State: speaking -> listening 
-INFO:livekit.agents:shutting down worker
-2025-11-07 14:43:16,783 - INFO livekit.agents - shutting down worker {"id": "AW_y6R4aW8jacRE"}
-DEBUG:livekit.agents:shutting down job task
-2025-11-07 14:43:16,784 - DEBUG livekit.agents - shutting down job task {"reason": "", "user_initiated": false}
-DEBUG:livekit.agents:job exiting
-2025-11-07 14:43:16,786 - DEBUG livekit.agents - job exiting {"reason": "", "tid": 61212, "job_id": "AJ_Vd4o8vJMCMNf"}
-DEBUG:livekit.agents:stream closed
-2025-11-07 14:43:16,786 - DEBUG livekit.agents - stream closed {"participant": "sip_vodia", "source": "SOURCE_MICROPHONE"}
-INFO:__mp_main__:Agent session ended
-2025-11-07 14:43:16,794 - INFO __mp_main__ - Agent session ended
-DEBUG:livekit.agents:input stream detached
-2025-11-07 14:43:16,795 - DEBUG livekit.agents - input stream detached {"participant": "sip_vodia", "source": "SOURCE_MICROPHONE", "accepted_sources": ["SOURCE_MICROPHONE"]}
-DEBUG:livekit.agents:input stream detached
-2025-11-07 14:43:16,795 - DEBUG livekit.agents - input stream detached {"participant": "tech-236", "source": "SOURCE_MICROPHONE", "accepted_sources": ["SOURCE_MICROPHONE"]}
-DEBUG:livekit.agents:session closed
-2025-11-07 14:43:16,797 - DEBUG livekit.agents - session closed {"reason": "job_shutdown", "error": null}
-DEBUG:livekit.agents:session closed
-2025-11-07 14:43:16,798 - DEBUG livekit.agents - session closed {"reason": "job_shutdown", "error": null}
-DEBUG:livekit.agents:http_session(): closing the httpclient ctx
-2025-11-07 14:43:16,799 - DEBUG livekit.agents - http_session(): closing the httpclient ctx
-PS C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent> 
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\utils\log.py", line 16, in async_fn_logs        
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\cli\watcher.py", line 120, in _read_ipc_task    
+    msg = await channel.arecv_message(self._pch, proto.IPC_MESSAGES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\ipc\channel.py", line 47, in arecv_message      
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cameron\OneDrive - TechPath Pty Ltd\Desktop\Project\2025 - Projects\Livekit\livekit-cloud\pbx-agent\.venv\Lib\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 43, in recv_bytes
+    raise DuplexClosed() from e
+livekit.agents.utils.aio.duplex_unix.DuplexClosed
+INFO:livekit.agents:registered worker
+2025-11-11 13:12:28,728 - INFO livekit.agents - registered worker {"id": "AW_XAV7Wsz3xTnn", "url": "wss://livekit.ctrlaltdel.cc", "region": "", "protocol": 16}
+DEBUG:asyncio:Using proactor: IocpProactor
+2025-11-11 13:12:58,663 - DEBUG asyncio - Using proactor: IocpProactor 
+INFO:livekit.agents:starting worker
+2025-11-11 13:12:58,666 - INFO livekit.agents - starting worker {"version": "1.2.14", "rtc-version": "1.0.13"}
+INFO:livekit.agents:registered worker
+2025-11-11 13:12:58,698 - INFO livekit.agents - registered worker {"id": "AW_XWeC53xZwko6", "url": "wss://livekit.ctrlaltdel.cc", "region": "", "protocol": 16}
+DEBUG:asyncio:Using proactor: IocpProactor
+2025-11-11 13:13:08,335 - DEBUG asyncio - Using proactor: IocpProactor
+INFO:livekit.agents:starting worker
+2025-11-11 13:13:08,339 - INFO livekit.agents - starting worker {"version": "1.2.14", "rtc-version": "1.0.13"}
+INFO:livekit.agents:registered worker
+2025-11-11 13:13:08,368 - INFO livekit.agents - registered worker {"id": "AW_SG7jApu9v5Qq", "url": "wss://livekit.ctrlaltdel.cc", "region": "", "protocol": 16}
+DEBUG:asyncio:Using proactor: IocpProactor
+2025-11-11 13:13:27,725 - DEBUG asyncio - Using proactor: IocpProactor
+INFO:livekit.agents:starting worker
+2025-11-11 13:13:27,729 - INFO livekit.agents - starting worker {"version": "1.2.14", "rtc-version": "1.0.13"}
+INFO:livekit.agents:registered worker
+2025-11-11 13:13:27,762 - INFO livekit.agents - registered worker {"id": "AW_4CUKux9JPdr7", "url": "wss://livekit.ctrlaltdel.cc", "region": "", "protocol": 16}

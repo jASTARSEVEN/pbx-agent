@@ -93,6 +93,21 @@ class TransferAgent(Agent):
         )
 
 
+async def hangup_call():
+    """End the call by deleting the room."""
+    ctx = get_job_context()
+    if ctx is None:
+        logger.warning("Cannot hangup - not running in a job context")
+        return
+
+    logger.info(f"Hanging up call - deleting room: {ctx.room.name}")
+    await ctx.api.room.delete_room(
+        api.DeleteRoomRequest(
+            room=ctx.room.name,
+        )
+    )
+
+
 class Assistant(Agent):
     """Main voice assistant implementation."""
 
@@ -207,12 +222,31 @@ class Assistant(Agent):
             2. Immediately offer to transfer to Support: "Let me transfer you to our Support team right away."
             3. Do not ask many questions - transfer quickly
 
+            === ENDING THE CALL ===
+            After completing any task (transfer, leaving note, answering question):
+            1. Ask: "Is there anything else I can help you with today?"
+            2. Wait for response
+            3. If they say no/nothing else/goodbye:
+               - First SAY: "Alright, thank you for calling TechPath. Have a great day!"
+               - THEN immediately call end_call() tool
+               - The tool will automatically wait for your goodbye message to finish playing, then hang up
+            4. If they say yes/have another request:
+               - Continue helping them
+            5. If no response after 5 seconds:
+               - First SAY: "If there's nothing else, I'll let you go. Thank you for calling!"
+               - THEN immediately call end_call() tool
+
+            CRITICAL: Always say your goodbye message BEFORE calling end_call(). The tool handles the timing - it waits for you to finish speaking before disconnecting.
+
+            IMPORTANT: Always offer to help with something else before ending call. Never leave call open indefinitely.
+
             === WARM TRANSFER WORKFLOW ===
             When a caller asks to speak with a specific technician about a ticket:
 
             STEP 1 - GET TICKET NUMBER:
-            - Ask: "Can you provide the ticket number?"
+            - Ask: "Can you provide the existing ticket number please?"
             - Wait for the caller to give you the ticket number
+            - Advise" "Thanks, give me a few moments and I'll check the ticket details now for you"
 
             STEP 2 - LOOK UP TICKET VIA CONNECTWISE:
             IMPORTANT: Use the execute_api_call tool with params parameter (NOT path with conditions):
@@ -228,6 +262,12 @@ class Assistant(Agent):
             ONLY use: execute_api_call with the params parameter shown above
 
             Wait for the response - it will be a JSON array with ticket data
+
+            ERROR HANDLING: If the execute_api_call tool fails or returns an error:
+            - Say: "I'm sorry, It looks like I'm having trouble accessing the ticketing system right now."
+            - Offer: "Would you like me to transfer you to the Support department? They can look up your ticket and help you directly."
+            - If they say yes, acknowledge that you are going to transfer the call now: Call transfer_to_support()
+            - DO NOT proceed with the warm transfer workflow if the ticket lookup fails
 
             STEP 3 - EXTRACT TICKET DATA:
             CRITICAL: You MUST extract these fields from the execute_api_call response:
@@ -247,6 +287,15 @@ class Assistant(Agent):
               }
             ]
 
+            STEP 3A - LOG TICKET LOOKUP ACTION:
+            Call get_current_date_and_time() then call execute_api_call:
+              path="/service/tickets/{ticket_number}/notes"
+              method="POST"
+              data={
+                "text": "**AI Agent Action**\n* Time/Date: {timestamp}\n* Action: Looked up ticket details for warm transfer request",
+                "internalAnalysisFlag": true
+              }
+
             STEP 4 - CALL VALIDATE TOOL:
             After extracting the data, IMMEDIATELY call validate_ticket_for_transfer with:
             - ticket_number: The original ticket number
@@ -257,10 +306,10 @@ class Assistant(Agent):
             This tool will lookup the extension via LDAP and return validation result
 
             STEP 5 - HANDLE VALIDATION RESULT:
-            - If ticket is CLOSED: Explain it's closed, offer to transfer to Support or help with something else
+            - If ticket is CLOSED: Explain it's closed, offer to transfer to Support so that the ticket can be updated or a new ticket created or help with something else
             - If ticket NOT FOUND: Apologize, offer to transfer to Support to look into it
             - If NO TECHNICIAN assigned: Explain ticket hasn't been assigned yet, offer to transfer to Support
-            - If VALID: Say "Let me check if they're available" (NEVER reveal the technician's name)
+            - If VALID: Say "I'll put you on hold and check if they're available for you" (NEVER reveal the technician's name)
 
             STEP 6 - INITIATE TRANSFER (only if valid):
             - Call initiate_warm_transfer with these parameters:
@@ -272,16 +321,50 @@ class Assistant(Agent):
             - If successful: You'll be told the transfer is complete
             - If failed: The system will tell you - then offer alternatives (Support transfer or leave message)
 
+            STEP 6A - LOG TRANSFER ATTEMPT:
+            After initiate_warm_transfer completes (success or failure), call get_current_date_and_time() then call execute_api_call:
+              path="/service/tickets/{ticket_number}/notes"
+              method="POST"
+              data={
+                "text": "**AI Agent Action**\n* Time/Date: {timestamp}\n* Action: Attempted warm transfer\n* Result: {describe what happened - technician accepted/declined/unavailable, transfer completed/failed}",
+                "internalAnalysisFlag": true
+              }
+
             STEP 7 - FALLBACK OPTIONS (if transfer fails):
-            - Option A: Transfer to Support department
-            - Option B: Leave a message using leave_ticket_message(ticket_number, caller_name, caller_phone, message)
+            When initiate_warm_transfer fails, you will receive an error message.
+            The message tells you: "Sorry, I'm not able to reach the assigned staff member at this time.
+            Would you like me to transfer you to the Support department instead, or I can leave a note on the ticket on your behalf?"
+
+            REPEAT THIS MESSAGE VERBATIM to the caller, then listen for their choice:
+
+            - If they choose Support: Call transfer_to_support()
+            - If they want to leave a note: Follow the LEAVING A NOTE workflow below
+            - If they're unsure: Explain both options and ask which they prefer
+
+            === LEAVING A NOTE ON A TICKET ===
+            When a caller wants to leave a note on a ticket:
+
+            STEP 1: Ask for their message: "What would you like me to add to the ticket?"
+            STEP 2: Get callers name and best contact phone number if you don't have it 
+            STEP 3: Call get_current_date_and_time() to get timestamp in Australian date/time format
+            STEP 4: Call execute_api_call tool:
+              path="/service/tickets/{ticket_number}/notes"
+              method="POST"
+              data={
+                "text": "**New Ai Agent Phone Message**\n* Time/Date:  {timestamp}\n* Caller Name: {name}\n* Caller Number: {phone}\n* Note: {their message}",
+                "internalAnalysisFlag": true,
+                "customerUpdatedFlag": true
+              }
+            STEP 5: Check the result:
+              - If success: Say "I've successfully added your note to ticket [number]. The assigned technician will see it and get back to you as soon as possible."
+              - If fail/error: Say "I'm sorry, I'm having trouble accessing the ticketing system. Would you like me to transfer you to the Support team so they can update the ticket directly for you?"
 
             SECURITY RULES FOR WARM TRANSFERS - CRITICAL:
             - NEVER reveal technician names, extensions, or email addresses to callers
             - NEVER confirm "Yes, [name] is assigned to that ticket"
             - NEVER say "Let me transfer you to [name]"
             - ALWAYS use generic phrases: "the assigned technician", "the person working on that ticket", "let me check if they're available"
-            - If caller asks "Who's working on this ticket?" say: "I can see it's been assigned. Let me check if they're available."
+            - If caller asks "Who's working on this ticket?" say: "I can see it's been assigned. Would you like me to check if they're available?"
             - Only transfer for OPEN/ACTIVE tickets
             - Always offer fallback options if transfer fails
             - Rate limit: Maximum 3 transfer attempts per caller per 10 minutes
@@ -289,7 +372,7 @@ class Assistant(Agent):
 
             EXAMPLE CONVERSATION (CORRECT - FOLLOW THIS EXACTLY):
             Caller: "I'd like to speak with someone about ticket 858182"
-            You: "I can help with that. Let me look up ticket 858182."
+            You: "I can certainly help you with that. Let me look check the status of ticket 858182 and see if the assigned staff member is available for you."
 
             [STEP 1: Call execute_api_call with params]
             Tool: execute_api_call
@@ -307,14 +390,14 @@ class Assistant(Agent):
             Response: {"valid": true, "extension": "233", "message": "..."}
 
             [STEP 4: If valid, tell customer]
-            You: "I found that ticket. Let me check if the assigned technician is available."
+            You: "Thanks for waiting, I've reviewed the ticket details for you. Let me check if the assigned staff member is available. Please hold."
 
             [STEP 5: Call initiate_warm_transfer]
             Tool: initiate_warm_transfer
             Args: extension="233", ticket_number="858182", technician_name="Lauren Mullineux", ticket_summary="Email issues", caller_name="Bob"
 
             [STEP 6: Transfer completes]
-            You: "Transferring you to the technician now."
+            You: "Thanks for holding, I'll transfer you now."
 
             EXAMPLE CONVERSATION (WRONG - NEVER DO THIS):
             Caller: "Who's working on ticket 12345?"
@@ -752,97 +835,69 @@ class Assistant(Agent):
 
                 logger.info(f"Performing cold transfer to {transfer_uri}")
 
-                try:
-                    await job_ctx.api.sip.transfer_sip_participant(
-                        api.TransferSIPParticipantRequest(
-                            room_name=room.name,
-                            participant_identity=caller_participant.identity,
-                            transfer_to=transfer_uri  # Transfer to SIP URI
-                        )
+                # Execute transfer - use asyncio.create_task to fire-and-forget
+                # The transfer will succeed (as shown by participant disconnect), but the API may timeout
+                # waiting for NOTIFY messages. We don't want to wait since the transfer works.
+                import asyncio
+                asyncio.create_task(job_ctx.api.sip.transfer_sip_participant(
+                    api.TransferSIPParticipantRequest(
+                        room_name=room.name,
+                        participant_identity=caller_participant.identity,
+                        transfer_to=transfer_uri  # Transfer to SIP URI
                     )
+                ))
 
-                    logger.info(f"Cold transfer initiated to extension {result['extension']}")
+                logger.info(f"Cold transfer initiated to extension {result['extension']}")
 
-                    # Transfer initiated successfully
-                    # The SIP REFER will move the caller out of the room
-                    # Agent's job is done
-                    return f"Transferring you to the technician now."
-
-                except Exception as e:
-                    logger.error(f"Cold transfer failed: {e}", exc_info=True)
-                    error_msg = str(e)
-                    if "403" in error_msg or "FORBIDDEN" in error_msg:
-                        logger.error("SIP 403 FORBIDDEN - Check Vodia PBX transfer permissions")
-                    raise ToolError("I'm sorry, the transfer failed. Would you like me to transfer you to Support instead?")
+                # Transfer initiated successfully
+                # The SIP REFER will move the caller out of the room
+                # Agent's job is done
+                return f"Transferring you to the technician now."
 
             else:
                 # Technician declined or didn't answer
-                raise ToolError(result["message"] + " Would you like me to transfer you to Support instead, or leave a message on the ticket?")
+                # Provide clear fallback options
+                raise ToolError(
+                    "Sorry, I'm not able to reach the assigned staff member at this time. "
+                    "Would you like me to transfer you to the Support department instead, "
+                    "or I can leave a note on the ticket on your behalf?"
+                )
 
         except json.JSONDecodeError as e:
             logger.error(f"Invalid transfer context JSON: {e}")
             raise ToolError("I encountered an error processing the transfer request")
         except Exception as e:
             logger.error(f"Error in initiate_warm_transfer: {e}", exc_info=True)
-            raise ToolError("I'm sorry, but I'm unable to complete the warm transfer. Would you like me to transfer you to Support or leave a message?")
-
-    @function_tool
-    async def leave_ticket_message(
-        self,
-        context: RunContext,
-        ticket_number: str,
-        caller_name: str,
-        caller_phone: str,
-        message: str
-    ) -> str:
-        """Leave a message as a note on a ConnectWise ticket.
-
-        Args:
-            ticket_number: The ticket number to add the note to
-            caller_name: Name of the caller
-            caller_phone: Phone number of the caller
-            message: The message to leave
-
-        Returns:
-            Confirmation message
-        """
-        try:
-            logger.info(f"Adding message to ticket {ticket_number}")
-
-            # Format the note with detailed markdown
-            timestamp = datetime.now().strftime("%B %d, %Y at %I:%M %p")
-            note_text = f"""📞 Voice AI Message - {timestamp}
-
-**Caller:** {caller_name}
-**Phone:** {caller_phone}
-
-**Message:**
-{message}
-
----
-*Via TechPath Voice AI*"""
-
-            # Add note to ticket via ConnectWise MCP
-            result = await context.call_tool(
-                "execute_api_call",
-                endpoint=f"/service/tickets/{ticket_number}/notes",
-                method="POST",
-                data=json.dumps({
-                    "text": note_text,
-                    "detailDescriptionFlag": True,
-                    "internalAnalysisFlag": False,
-                    "externalFlag": False
-                })
+            raise ToolError(
+                "Sorry, I'm not able to reach the assigned staff member at this time. "
+                "Would you like me to transfer you to the Support department instead, "
+                "or I can leave a note on the ticket on your behalf?"
             )
 
-            if result and result.get("success"):
-                return f"I've added your message to ticket {ticket_number}. The technician will see it when they review the ticket. Is there anything else I can help you with?"
-            else:
-                raise ToolError("I had trouble adding the message to the ticket. Would you like me to transfer you to Support instead?")
+    @function_tool
+    async def end_call(self, context: RunContext) -> str:
+        """End the call when the conversation is complete.
 
-        except Exception as e:
-            logger.error(f"Error in leave_ticket_message: {e}", exc_info=True)
-            raise ToolError("I encountered an error saving your message. Would you like me to transfer you to Support to leave a message directly?")
+        IMPORTANT: Always say your goodbye message to the user BEFORE calling this tool.
+        This tool will wait for you to finish speaking, then disconnect the call.
+
+        Call this tool AFTER saying goodbye when:
+        - The user says goodbye or wants to end the call
+        - The conversation task is complete and user confirms no further assistance needed
+        - There's prolonged silence after asking if there's anything else
+
+        Returns:
+            Empty string (call will be disconnected)
+        """
+        logger.info("end_call tool invoked - ending call")
+
+        # Let the agent finish speaking before hanging up
+        await context.wait_for_playout()
+
+        # Hang up the call
+        await hangup_call()
+
+        return ""  # Return empty string - agent already said goodbye
 
     async def on_enter(self):
         """Called when the agent becomes active."""
