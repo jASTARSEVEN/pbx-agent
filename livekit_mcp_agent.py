@@ -51,6 +51,10 @@ logger = logging.getLogger(__name__)
 # The Realtime API occasionally fails to transcribe input but still processes audio correctly
 logging.getLogger("livekit.plugins.openai").setLevel(logging.CRITICAL)
 
+# Global variable to store current caller's phone number
+# This is set in entrypoint() when SIP participant joins
+_current_caller_phone = "Unknown"
+
 def prewarm(proc: JobProcess):
     proc.userdata["vad"] = silero.VAD.load()
 
@@ -129,8 +133,12 @@ class Assistant(Agent):
             5. Confirm the department choice with the caller before transferring
             6. Transfer them to the correct department
 
-            === CONNECTWISE CAPABILITIES ===
-            You have access to ConnectWise Manage API tools that allow you to:
+            === YOUR CAPABILITIES ===
+            You have access to the following tools:
+            - get_caller_phone(): Get the caller's phone number (Caller ID) - use this when adding notes to tickets
+            - get_current_date_and_time(): Get current Australian date/time for logging
+
+            ConnectWise Manage API tools:
             - Look up service tickets by number
             - Search for tickets by keyword or status
             - View ticket details, status, and basic information
@@ -345,7 +353,9 @@ class Assistant(Agent):
             When a caller wants to leave a note on a ticket:
 
             STEP 1: Ask for their message: "What would you like me to add to the ticket?"
-            STEP 2: Get callers name and best contact phone number if you don't have it 
+            STEP 2: Get caller information:
+              - Ask for their name if you don't have it
+              - Call get_caller_phone() tool to get their phone number (Caller ID)
             STEP 3: Call get_current_date_and_time() to get timestamp in Australian date/time format
             STEP 4: Call execute_api_call tool:
               path="/service/tickets/{ticket_number}/notes"
@@ -413,6 +423,22 @@ class Assistant(Agent):
         """Get the current date and time."""
         current_datetime = datetime.now().strftime("%B %d, %Y at %I:%M %p")
         return f"The current date and time is {current_datetime}"
+
+    @function_tool
+    async def get_caller_phone(self, context: RunContext) -> str:
+        """Get the caller's phone number from the SIP participant.
+
+        This returns the phone number the caller is calling from (Caller ID).
+        Use this when you need the caller's phone number for:
+        - Adding to ticket notes
+        - Returning calls
+        - Logging contact information
+
+        Returns:
+            The caller's phone number (e.g., "+61412345678") or "Unknown" if not available
+        """
+        global _current_caller_phone
+        return _current_caller_phone
 
     @function_tool
     async def transfer_to_sales(self, context: RunContext) -> str:
@@ -918,8 +944,24 @@ class Assistant(Agent):
 
 async def entrypoint(ctx: agents.JobContext):
     """Main entry point for the agent worker."""
-    
+
     logger.info(f"Agent started in room: {ctx.room.name}")
+
+    # Wait for SIP participant to get caller ID
+    caller_phone = "Unknown"
+    try:
+        participant = await ctx.wait_for_participant()
+        if participant.kind == rtc.ParticipantKind.PARTICIPANT_KIND_SIP:
+            caller_phone = participant.attributes.get('sip.phoneNumber', 'Unknown')
+            logger.info(f"Caller phone number: {caller_phone}")
+        else:
+            logger.info(f"Non-SIP participant joined: {participant.kind}")
+    except Exception as e:
+        logger.warning(f"Could not get participant info: {e}")
+
+    # Store caller phone in a global context for tools to access
+    global _current_caller_phone
+    _current_caller_phone = caller_phone
 
     # Get Realtime API mode from environment
     realtime_mode = os.getenv("REALTIME_MODE", "full").lower()
