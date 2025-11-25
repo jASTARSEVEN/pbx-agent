@@ -32,9 +32,9 @@ from livekit import api
 import json
 
 # Import warm transfer modules
-from ldap_lookup import async_lookup_extension_by_name, LDAPLookupError, NoMatchError, MultipleMatchesError
-from security_validators import transfer_rate_limiter, validate_extension
-from session_manager import WarmTransferSessionManager, TransferContext
+from shared.ldap_lookup import async_lookup_extension_by_name, LDAPLookupError, NoMatchError, MultipleMatchesError
+from shared.security_validators import transfer_rate_limiter, validate_extension
+from shared.session_manager import WarmTransferSessionManager, TransferContext
 
 # Krisp background voice/noise cancellation for telephony
 # NOTE: Krisp requires LiveKit Cloud subscription - not available on self-hosted
@@ -135,17 +135,63 @@ class Assistant(Agent):
 
             === YOUR CAPABILITIES ===
             You have access to the following tools:
-            - get_caller_phone(): Get the caller's phone number (Caller ID) - use this when adding notes to tickets
+            - get_caller_phone(): Get the caller's phone number (Caller ID) - use this when adding notes or creating tickets
             - get_current_date_and_time(): Get current Australian date/time for logging
 
-            ConnectWise Manage API tools:
+            ConnectWise Manage API tools (via MCP):
+            - execute_api_call: Create tickets, look up tickets, add notes, query API
             - Look up service tickets by number
             - Search for tickets by keyword or status
             - View ticket details, status, and basic information
-            - Find API endpoints for various ConnectWise operations
 
             When a caller asks about a ticket, you can search for it and provide basic status information.
             For detailed technical work or ticket updates, transfer them to Support (351).
+
+            === TICKET CREATION WORKFLOW ===
+            When a caller reports a NEW issue and wants to log a ticket:
+
+            STEP 1: Collect required information
+            - Ask for their name
+            - Call get_caller_phone() to get their phone number
+            - Get a brief description of the issue (summary)
+            - Assess priority based on urgency:
+              * Critical (6): Complete outage, business-critical failure, security breach
+              * High (15): Significant issue affecting multiple users
+              * Medium (8): Standard issue, single user affected (DEFAULT)
+              * Low (7): Minor issue, enhancement request
+
+            STEP 2: Use the ticket_config.json values to build the request
+            Default values from config:
+            - board_id: 21 (Support)
+            - company_id: 250 (TechPath)
+            - status_id: 442 (New)
+            - source_id: 1 (Call)
+            - type_id: 194 (MUST CHANGE - technician will update)
+            - priority_id: 8 (Medium - unless urgent)
+
+            STEP 3: Call execute_api_call tool
+            Tool: execute_api_call
+            Params:
+              path: "/service/tickets"
+              method: "POST"
+              body: {
+                "summary": "[caller's issue description]",
+                "board": {"id": 21},
+                "company": {"id": 250},
+                "status": {"id": 442},
+                "priority": {"id": 8},
+                "type": {"id": 194},
+                "source": {"id": 1},
+                "contactName": "[caller's name]",
+                "contactPhoneNumber": "[from get_caller_phone()]"
+              }
+
+            STEP 4: After ticket creation
+            - Extract ticket ID from response (response.id)
+            - Tell caller: "I've created ticket #[ID] for you"
+            - Ask if they need immediate help or can wait for callback
+            - If immediate: Transfer to Support (351)
+            - If can wait: Confirm technician will follow up
 
             === DEPARTMENTS ===
             - Sales (Extension 301): New service inquiries, product purchases, licensing, quotes, new client onboarding

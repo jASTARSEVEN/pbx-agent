@@ -1,0 +1,175 @@
+[
+    {
+        "id": 250,
+        "identifier": "TechPath",
+        "name": "TechPath Pty Ltd",
+        "status": {
+            "id": 1,
+            "name": "Active",
+            "_info": {
+                "status_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/statuses/1"
+            }
+        },
+        "addressLine1": "1/49-53 Allgas Street",
+        "city": "Slacks Creek",
+        "state": "QLD",
+        "zip": "4127",
+        "country": {
+            "id": 3,
+            "identifier": "AU",
+            "name": "Australia",
+            "_info": {
+                "country_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/countries/3"
+            }
+        },
+        "phoneNumber": "1300033300",
+        "faxNumber": "",
+        "website": "www.techpath.com.au",
+        "territory": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "market": {
+            "id": 24,
+            "name": "Telecommunications",
+            "_info": {
+                "Market_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/marketDescriptions/24"
+            }
+        },
+        "accountNumber": "TECHPATH",
+        "defaultContact": {
+            "id": 4998,
+            "name": "Main Contact",
+            "_info": {
+                "contact_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/contacts/4998"
+            }
+        },
+        "dateAcquired": "2006-06-21T04:00:00Z",
+        "sicCode": {
+            "id": 1209,
+            "name": "5734 - Computer and software stores"
+        },
+        "annualRevenue": 0.00,
+        "timeZoneSetup": {
+            "id": 82,
+            "name": "GMT+10/Canberra, Melbourne, Sydney",
+            "_info": {
+                "timeZoneSetup_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/timeZoneSetups/82"
+            }
+        },
+        "leadFlag": false,
+        "unsubscribeFlag": false,
+        "userDefinedField5": "1",
+        "vendorIdentifier": "71 094 300 268",
+        "taxIdentifier": "71 094 300 268",
+        "taxCode": {
+            "id": 8,
+            "name": "GST on Income",
+            "_info": {
+                "taxCode_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/finance/taxCodes/8"
+            }
+        },
+        "billingTerms": {
+            "id": 1,
+            "name": "Net 30 days"
+        },
+        "billToCompany": {
+            "id": 250,
+            "identifier": "TechPath",
+            "name": "TechPath Pty Ltd",
+            "_info": {
+                "company_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/250"
+            }
+        },
+        "billingSite": {
+            "id": 1000,
+            "name": "Slacks Creek",
+            "_info": {
+                "site_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/250/sites/1000"
+            }
+        },
+        "billingContact": {
+            "id": 4998,
+            "name": "Main Contact",
+            "_info": {
+                "contact_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/contacts/4998"
+            }
+        },
+        "invoiceDeliveryMethod": {
+            "id": 1,
+            "name": "Mail"
+        },
+        "invoiceToEmailAddress": "info@techpath.com.au",
+        "deletedFlag": false,
+        "mobileGuid": "1df91371-6d7a-4778-ab81-f3e7761f5211",
+        "facebookUrl": "https://www.facebook.com/TechPathAU/",
+        "twitterUrl": "https://twitter.com/techpathau",
+        "linkedInUrl": "https://www.linkedin.com/company/techpathau",
+        "currency": {
+            "id": 8,
+            "symbol": "$",
+            "currencyCode": "AUD",
+            "decimalSeparator": ".",
+            "numberOfDecimals": 2,
+            "thousandsSeparator": ",",
+            "negativeParenthesesFlag": false,
+            "displaySymbolFlag": true,
+            "currencyIdentifier": "AUD",
+            "displayIdFlag": false,
+            "rightAlign": false,
+            "name": "Australian Dollars",
+            "_info": {
+                "currency_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/finance/currencies/8"
+            }
+        },
+        "isVendorFlag": false,
+        "types": [
+            {
+                "id": 1,
+                "name": "Client",
+                "_info": {
+                    "type_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/types/1"
+                }
+            }
+        ],
+        "site": {
+            "id": 1000,
+            "name": "Slacks Creek",
+            "_info": {
+                "site_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/250/sites/1000"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2020-12-03T05:30:24Z",
+            "updatedBy": "labtech",
+            "dateEntered": "2006-06-21T16:04:59Z",
+            "enteredBy": "CONVERSION",
+            "contacts_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/contacts?conditions=company/id=250",
+            "agreements_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/finance/agreements?conditions=company/id=250",
+            "tickets_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/tickets?conditions=company/id=250",
+            "opportunities_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/sales/opportunities?conditions=company/id=250",
+            "activities_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/sales/activities?conditions=company/id=250",
+            "projects_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/project/projects?conditions=company/id=250",
+            "configurations_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/configurations?conditions=company/id=250",
+            "orders_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/sales/orders?conditions=company/id=250",
+            "documents_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/documents?recordType=Company&recordId=250",
+            "sites_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/250/sites",
+            "teams_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/250/teams",
+            "reports_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/250/managementSummaryReports",
+            "notes_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/company/companies/250/notes"
+        },
+        "customFields": [
+            {
+                "id": 34,
+                "caption": "ITGlue Site Summary",
+                "type": "Hyperlink",
+                "entryMethod": "EntryField",
+                "numberOfDecimals": 0,
+                "connectWiseId": "d9984c91-7c6b-ee11-a41b-005056872ad9"
+            }
+        ]
+    }
+]

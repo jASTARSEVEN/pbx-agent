@@ -1,0 +1,263 @@
+{
+  "description": "ConnectWise Manage API configuration for ticket creation",
+  "version": "1.0",
+  "last_updated": "2025-11-12",
+
+  "boards": {
+    "support": {
+      "id": 21,
+      "name": "Support",
+      "description": "Main support board for IT issues"
+    },
+    "triage": {
+      "id": 26,
+      "name": "Triage"
+    },
+    "sales": {
+      "id": 27,
+      "name": "Sales"
+    },
+    "accounts": {
+      "id": 31,
+      "name": "Accounts"
+    },
+    "connectivity": {
+      "id": 32,
+      "name": "Connectivity"
+    },
+    "telephony": {
+      "id": 33,
+      "name": "Telephony"
+    }
+  },
+
+  "priorities": {
+    "critical": {
+      "id": 6,
+      "name": "Priority 1 - Critical",
+      "color": "Red",
+      "description": "Urgent issues requiring immediate attention"
+    },
+    "high": {
+      "id": 15,
+      "name": "Priority 2 - High",
+      "color": "Orange",
+      "description": "High priority issues"
+    },
+    "medium": {
+      "id": 8,
+      "name": "Priority 3 - Medium",
+      "color": "Yellow",
+      "description": "Standard priority (default)",
+      "default": true
+    },
+    "low": {
+      "id": 7,
+      "name": "Priority 4 - Low",
+      "color": "Blue",
+      "description": "Low priority issues"
+    },
+    "no_sla": {
+      "id": 16,
+      "name": "No SLA",
+      "color": "Gray",
+      "description": "No SLA tracking"
+    },
+    "next_visit": {
+      "id": 12,
+      "name": "Next Schedule Visit",
+      "color": "Purple",
+      "description": "Schedule for next visit"
+    }
+  },
+
+  "types": {
+    "must_change": {
+      "id": 194,
+      "name": "MUST CHANGE",
+      "category": "Reactive",
+      "default": true,
+      "description": "Default type - should be changed to specific type"
+    },
+    "server": {
+      "id": 220,
+      "name": "Server",
+      "category": "Reactive",
+      "description": "Server-related issues"
+    },
+    "workstation": {
+      "id": 221,
+      "name": "Workstation",
+      "category": "Reactive",
+      "description": "Workstation/PC issues"
+    },
+    "network_device": {
+      "id": 222,
+      "name": "Network/Device",
+      "category": "Reactive",
+      "description": "Network and device issues"
+    },
+    "application": {
+      "id": 223,
+      "name": "Application",
+      "category": "Reactive",
+      "description": "Application/software issues"
+    },
+    "administration": {
+      "id": 260,
+      "name": "Administration",
+      "category": "Reactive",
+      "description": "Administrative tasks"
+    },
+    "proactive_maintenance": {
+      "id": 266,
+      "name": "Proactive Maintenance",
+      "category": "Proactive",
+      "description": "Scheduled maintenance"
+    },
+    "microsoft_365": {
+      "id": 300,
+      "name": "Microsoft 365",
+      "category": "Reactive",
+      "description": "Microsoft 365/Office issues"
+    },
+    "azure": {
+      "id": 301,
+      "name": "Azure",
+      "category": "Reactive",
+      "description": "Azure cloud issues"
+    },
+    "security": {
+      "id": 307,
+      "name": "Security",
+      "category": "Proactive",
+      "description": "Security-related issues"
+    }
+  },
+
+  "subtypes": {
+    "ad_server": {
+      "id": 56,
+      "name": "AD Server",
+      "type_associations": [220]
+    },
+    "backup": {
+      "id": 57,
+      "name": "Backup",
+      "type_associations": [220, 221]
+    },
+    "security": {
+      "id": 58,
+      "name": "Security",
+      "type_associations": [220, 221]
+    },
+    "file_server": {
+      "id": 59,
+      "name": "File Server",
+      "type_associations": [220]
+    },
+    "terminal_server": {
+      "id": 60,
+      "name": "Terminal Server",
+      "type_associations": [220]
+    }
+  },
+
+  "statuses": {
+    "new": {
+      "id": 442,
+      "name": "New",
+      "default": true,
+      "closed": false,
+      "description": "Newly created ticket"
+    },
+    "in_progress": {
+      "id": 440,
+      "name": "In Progress",
+      "closed": false,
+      "description": "Ticket is being worked on"
+    },
+    "scheduled_onsite": {
+      "id": 441,
+      "name": "Scheduled Onsite",
+      "closed": false,
+      "description": "Onsite visit scheduled"
+    }
+  },
+
+  "sources": {
+    "call": {
+      "id": 1,
+      "name": "Call",
+      "description": "Ticket created from phone call (use for Voice AI)"
+    },
+    "internal": {
+      "id": 3,
+      "name": "Internal",
+      "default": true,
+      "description": "Internal ticket"
+    },
+    "email": {
+      "id": 4,
+      "name": "Email Connector (default)",
+      "description": "Email-based ticket"
+    },
+    "portal": {
+      "id": 6,
+      "name": "Portal",
+      "description": "Customer portal ticket"
+    },
+    "chat": {
+      "id": 7,
+      "name": "Chat",
+      "description": "Chat-based ticket"
+    },
+    "automate": {
+      "id": 8,
+      "name": "Automate",
+      "description": "Automated ticket from monitoring"
+    },
+    "after_hours": {
+      "id": 9,
+      "name": "After Hours Phone",
+      "description": "After hours phone call"
+    }
+  },
+
+  "companies": {
+    "techpath": {
+      "id": 250,
+      "identifier": "TechPath",
+      "name": "TechPath Pty Ltd",
+      "description": "Default company for internal tickets"
+    }
+  },
+
+  "defaults": {
+    "board_id": 21,
+    "company_id": 250,
+    "priority_id": 8,
+    "type_id": 194,
+    "status_id": 442,
+    "source_id": 1,
+    "description": "Default IDs to use when creating tickets from Voice AI"
+  },
+
+  "api_info": {
+    "endpoint": "POST /service/tickets",
+    "required_fields": [
+      "summary",
+      "board.id",
+      "company.id"
+    ],
+    "recommended_fields": [
+      "contactName",
+      "contactPhoneNumber",
+      "priority.id",
+      "type.id",
+      "subType.id",
+      "status.id",
+      "source.id"
+    ]
+  }
+}

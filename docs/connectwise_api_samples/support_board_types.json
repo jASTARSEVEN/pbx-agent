@@ -1,0 +1,409 @@
+[
+    {
+        "id": 194,
+        "name": "MUST CHANGE",
+        "category": "Reactive",
+        "defaultFlag": true,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-02-20T06:38:55Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "990d98d0-7dc9-4b32-abc0-d02da1b2708d",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 220,
+        "name": "Server",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:25:32Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "347a5574-9c5e-4a04-bb31-e1304a5f5a37",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 221,
+        "name": "Workstation",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:26:59Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "3322d5d8-37de-430a-9014-00734ecd25a7",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 222,
+        "name": "Network/Device",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-05-25T00:16:58Z",
+            "updatedBy": "CAdams"
+        },
+        "connectWiseId": "fd69f598-ceca-44fe-8721-d656fdc42f5a",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 223,
+        "name": "Application",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:27:13Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "6588e9e1-bd7a-4afa-8980-4aa9be21e76a",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 225,
+        "name": "Other",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": true,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-10-05T00:18:48Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "6af2ed45-5817-42e3-8554-f6fb21c44ffd",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 260,
+        "name": "Administration",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-09-19T03:25:13Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "2ee4902c-efb7-4afc-93f1-a6eee1c0a52a",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 266,
+        "name": "Proactive Maintenance",
+        "category": "Proactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2019-02-04T00:03:40Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "60d641cc-00eb-41bf-a133-29572997a683",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 300,
+        "name": "Microsoft 365",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2021-06-03T21:00:22Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "88027378-f52b-4f3f-9b03-83f4f40b72e1",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 301,
+        "name": "Azure",
+        "category": "Reactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2021-06-03T21:15:48Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "c7397128-3f2a-49d4-8b93-c8e0aaeb1b5c",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 307,
+        "name": "Security",
+        "category": "Proactive",
+        "defaultFlag": false,
+        "inactiveFlag": false,
+        "requestForChangeFlag": false,
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2021-09-30T04:26:36Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "d7ebf887-e0cb-4fd1-91d7-70ef476f14d9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    }
+]

@@ -1,0 +1,218 @@
+[
+    {
+        "id": 1,
+        "name": "Call",
+        "defaultFlag": false,
+        "enteredBy": "CONVERSION",
+        "dateEntered": "2001-06-05T13:54:32Z",
+        "_info": {
+            "lastUpdated": "2001-06-05T13:54:32Z",
+            "updatedBy": "LBrotherton"
+        },
+        "connectWiseId": "34dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 3,
+        "name": "Internal",
+        "defaultFlag": true,
+        "enteredBy": "CONVERSION",
+        "dateEntered": "2015-12-18T14:34:16Z",
+        "_info": {
+            "lastUpdated": "2015-12-18T14:34:16Z",
+            "updatedBy": "zAdmin"
+        },
+        "connectWiseId": "35dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 4,
+        "name": "Email Connector (default)",
+        "defaultFlag": false,
+        "enteredBy": "CONVERSION",
+        "dateEntered": "2010-11-15T15:49:51Z",
+        "_info": {
+            "lastUpdated": "2019-06-02T23:41:01Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "36dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 6,
+        "name": "Portal",
+        "defaultFlag": false,
+        "enteredBy": "CONVERSION",
+        "dateEntered": "2010-11-15T15:48:58Z",
+        "_info": {
+            "lastUpdated": "2010-11-15T15:48:58Z",
+            "updatedBy": "zadmin"
+        },
+        "connectWiseId": "37dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 7,
+        "name": "Chat",
+        "defaultFlag": false,
+        "enteredBy": "zAdmin",
+        "dateEntered": "2017-03-27T13:21:00Z",
+        "_info": {
+            "lastUpdated": "2017-03-27T13:21:00Z",
+            "updatedBy": "zAdmin"
+        },
+        "connectWiseId": "38dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 8,
+        "name": "Automate",
+        "defaultFlag": false,
+        "enteredBy": "labtech",
+        "dateEntered": "2018-03-20T00:57:49Z",
+        "_info": {
+            "lastUpdated": "2018-03-20T00:57:49Z",
+            "updatedBy": "labtech"
+        },
+        "connectWiseId": "39dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 9,
+        "name": "After Hours Phone",
+        "defaultFlag": false,
+        "enteredBy": "TAdams",
+        "dateEntered": "2018-06-15T02:40:57Z",
+        "_info": {
+            "lastUpdated": "2018-06-15T02:41:11Z",
+            "updatedBy": "TAdams"
+        },
+        "connectWiseId": "3adcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 10,
+        "name": "App",
+        "defaultFlag": false,
+        "enteredBy": "BrettGriffiths",
+        "dateEntered": "2019-05-16T22:50:57Z",
+        "_info": {
+            "lastUpdated": "2019-05-16T22:50:57Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "3bdcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 11,
+        "name": "Email Connector - Backup",
+        "defaultFlag": false,
+        "enteredBy": "DanRutter",
+        "dateEntered": "2019-06-02T23:41:30Z",
+        "_info": {
+            "lastUpdated": "2019-06-02T23:41:30Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "3cdcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 12,
+        "name": "Email Connector - Monitoring",
+        "defaultFlag": false,
+        "enteredBy": "DanRutter",
+        "dateEntered": "2019-06-02T23:41:43Z",
+        "_info": {
+            "lastUpdated": "2019-06-02T23:41:43Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "3ddcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 13,
+        "name": "Email Connector - SIT - Stanbroke",
+        "defaultFlag": false,
+        "enteredBy": "DanRutter",
+        "dateEntered": "2019-07-03T00:23:17Z",
+        "_info": {
+            "lastUpdated": "2019-07-03T00:23:31Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "3edcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 14,
+        "name": "Email Connector - SIT - Green Leaves",
+        "defaultFlag": false,
+        "enteredBy": "DanRutter",
+        "dateEntered": "2019-07-03T00:23:45Z",
+        "_info": {
+            "lastUpdated": "2019-07-03T00:23:45Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "3fdcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 15,
+        "name": "Email Connector - SIT - SRJ Walker Wayland",
+        "defaultFlag": false,
+        "enteredBy": "DanRutter",
+        "dateEntered": "2019-12-13T05:37:45Z",
+        "_info": {
+            "lastUpdated": "2019-12-13T05:37:45Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "40dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 16,
+        "name": "Email Connector - Monitoring-High",
+        "defaultFlag": false,
+        "enteredBy": "DanRutter",
+        "dateEntered": "2019-12-19T02:39:33Z",
+        "_info": {
+            "lastUpdated": "2019-12-19T02:39:46Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "41dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 17,
+        "name": "Email Connector - Sales",
+        "defaultFlag": false,
+        "enteredBy": "GaryMentink",
+        "dateEntered": "2020-05-25T01:18:32Z",
+        "_info": {
+            "lastUpdated": "2020-05-25T01:18:32Z",
+            "updatedBy": "GaryMentink"
+        },
+        "connectWiseId": "42dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 18,
+        "name": "Email Connector - Connectivity-Notifications",
+        "defaultFlag": false,
+        "enteredBy": "GaryMentink",
+        "dateEntered": "2020-06-24T03:14:57Z",
+        "_info": {
+            "lastUpdated": "2020-06-24T03:14:57Z",
+            "updatedBy": "GaryMentink"
+        },
+        "connectWiseId": "43dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 19,
+        "name": "Email Connector - SIT - Mahercorp",
+        "defaultFlag": false,
+        "enteredBy": "DanRutter",
+        "dateEntered": "2020-08-03T00:07:34Z",
+        "_info": {
+            "lastUpdated": "2020-08-03T00:07:34Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "44dcf36b-25c8-ef11-a446-005056872ad9"
+    },
+    {
+        "id": 20,
+        "name": "Email Connector - WorkshopRepair",
+        "defaultFlag": false,
+        "enteredBy": "GaryMentink",
+        "dateEntered": "2020-09-24T02:14:25Z",
+        "_info": {
+            "lastUpdated": "2020-09-24T02:14:25Z",
+            "updatedBy": "GaryMentink"
+        },
+        "connectWiseId": "45dcf36b-25c8-ef11-a446-005056872ad9"
+    }
+]

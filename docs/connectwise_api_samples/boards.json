@@ -1,0 +1,2462 @@
+[
+    {
+        "id": 21,
+        "name": "Support",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 9,
+            "name": "TechPath Sign-Off Form",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/9"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 71,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/71"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2022-04-01T03:11:17Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 26,
+        "name": "Triage",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 7,
+            "identifier": "Support",
+            "name": "Support",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/7"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 143,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/143"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "serviceManagerMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "workType": {
+            "id": 37,
+            "name": "0 - Ticket Logging",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/37"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": true,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 713,
+            "name": "Re-Opened"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 10,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Ascending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2019-04-07T22:37:05Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "b3984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 27,
+        "name": "Sales",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 2,
+            "identifier": "Sales",
+            "name": "Sales",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/2"
+            }
+        },
+        "inactiveFlag": true,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 77,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/77"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "serviceManagerMember": {
+            "id": 171,
+            "identifier": "GaryMentink",
+            "name": "Gary Mentink",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/171"
+            }
+        },
+        "workRole": {
+            "id": 8,
+            "name": "Sales",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/8"
+            }
+        },
+        "workType": {
+            "id": 52,
+            "name": "5 - Sales",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/52"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFromName": "TechPath Sales Team",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": true,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2020-08-17T01:54:51Z",
+            "updatedBy": "GaryMentink"
+        },
+        "connectWiseId": "ac984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 28,
+        "name": "Alerts - Managed Service",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 5,
+            "identifier": "Managed Serv",
+            "name": "Managed Services",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/5"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 176,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/176"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": false,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2019-12-16T21:51:56Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "b1984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 29,
+        "name": "Internal Admin",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 3,
+            "identifier": "Admin&Internal",
+            "name": "Admin & Internal",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/3"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "workRole": {
+            "id": 9,
+            "name": "Administration",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/9"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 748,
+            "name": "Re-Opened"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 10,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2018-10-08T01:32:01Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "ad984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 30,
+        "name": "Projects - All",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 4,
+            "identifier": "Projects",
+            "name": "Projects",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/4"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 214,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/214"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": true,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": true,
+        "overrideBillingSetupFlag": true,
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Projects",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": false,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": true,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 567,
+            "name": "Re-Opened"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 14,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2020-09-06T21:49:47Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "af984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 31,
+        "name": "Accounts",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 3,
+            "identifier": "Admin&Internal",
+            "name": "Admin & Internal",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/3"
+            }
+        },
+        "inactiveFlag": true,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 9,
+            "name": "Administration",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/9"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFromName": "TechPath Accounts",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": false,
+        "closedLoopInternalAnalysisFlag": false,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": true,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2021-04-08T07:19:55Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "ae984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 32,
+        "name": "Connectivity",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 9,
+            "identifier": "Connectivity",
+            "name": "Connectivity",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/9"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 9,
+            "name": "TechPath Sign-Off Form",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/9"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 109,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/109"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "serviceManagerMember": {
+            "id": 162,
+            "identifier": "CameronMurray",
+            "name": "Cameron Murray",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/162"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2021-05-28T00:47:00Z",
+            "updatedBy": "SarahDoodney"
+        },
+        "connectWiseId": "b4984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 33,
+        "name": "Telephony",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 10,
+            "identifier": "Telephony",
+            "name": "Telephony",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/10"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 9,
+            "name": "TechPath Sign-Off Form",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/9"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 127,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/127"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "serviceManagerMember": {
+            "id": 162,
+            "identifier": "CameronMurray",
+            "name": "Cameron Murray",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/162"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2022-08-16T00:09:14Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "b7984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 34,
+        "name": "Cloud Desktop",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 11,
+            "identifier": "Cloud Desktop",
+            "name": "Cloud Desktop",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/11"
+            }
+        },
+        "inactiveFlag": true,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 142,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/142"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2021-03-02T03:05:01Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "b9984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 36,
+        "name": "Deployment Lab",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 1,
+            "identifier": "Workshop",
+            "name": "Workshop",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/1"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 9,
+            "name": "TechPath Sign-Off Form",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/9"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 165,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/165"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2021-05-28T00:46:41Z",
+            "updatedBy": "SarahDoodney"
+        },
+        "connectWiseId": "ab984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 37,
+        "name": "Projects - Connectivity_Old",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 4,
+            "identifier": "Projects",
+            "name": "Projects",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/4"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 215,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/215"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "serviceManagerMember": {
+            "id": 162,
+            "identifier": "CameronMurray",
+            "name": "Cameron Murray",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/162"
+            }
+        },
+        "dutyManagerMember": {
+            "id": 199,
+            "identifier": "GraemeNoble",
+            "name": "Graeme Noble",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/199"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Connectivity",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": false,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": true,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2019-03-14T06:51:49Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "b0984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 38,
+        "name": "Projects - VoIP",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 10,
+            "identifier": "Telephony",
+            "name": "Telephony",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/10"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 216,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/216"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "serviceManagerMember": {
+            "id": 162,
+            "identifier": "CameronMurray",
+            "name": "Cameron Murray",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/162"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Cloud PBX Projects",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": false,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": true,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 740,
+            "name": "Client Responded"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 7,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2021-09-02T21:17:07Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "b8984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 39,
+        "name": "Projects - Connectivity",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 9,
+            "identifier": "Connectivity",
+            "name": "Connectivity",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/9"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 223,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/223"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "dispatchMember": {
+            "id": 179,
+            "identifier": "lmullineux",
+            "name": "Lauren Mullineux",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/179"
+            }
+        },
+        "serviceManagerMember": {
+            "id": 162,
+            "identifier": "CameronMurray",
+            "name": "Cameron Murray",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/162"
+            }
+        },
+        "dutyManagerMember": {
+            "id": 199,
+            "identifier": "GraemeNoble",
+            "name": "Graeme Noble",
+            "_info": {
+                "member_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/members/199"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "support@techpath.com.au",
+        "notifyEmailFromName": "TechPath Connectivity",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": false,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": true,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 775,
+            "name": "Client Responded"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 7,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2021-03-01T23:33:41Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "b5984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 40,
+        "name": "SIT - Green Leaves - Level 1",
+        "location": {
+            "id": 18,
+            "name": "SIT - Green Leaves",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/18"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 226,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/226"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 12,
+            "name": "StreamlineIT",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/12"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "DoNotBill",
+        "billExpense": "DoNotBill",
+        "billProduct": "DoNotBill",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "helpdesk@greenleaveselc.com.au",
+        "notifyEmailFromName": "Green Leaves IT",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2022-05-26T00:03:52Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "ba984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 41,
+        "name": "SIT - Green Leaves - Hardware Orders",
+        "location": {
+            "id": 18,
+            "name": "SIT - Green Leaves",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/18"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 276,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/276"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 12,
+            "name": "StreamlineIT",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/12"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "DoNotBill",
+        "billExpense": "DoNotBill",
+        "billProduct": "DoNotBill",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "itorders@greenleaveselc.com.au",
+        "notifyEmailFromName": "Green Leaves IT",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2022-06-27T22:42:33Z",
+            "updatedBy": "GaryMentink"
+        },
+        "connectWiseId": "bb984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 45,
+        "name": "SIT - Stanbroke - Support",
+        "location": {
+            "id": 19,
+            "name": "SIT - Stanbroke",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/19"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": true,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 230,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/230"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 12,
+            "name": "StreamlineIT",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/12"
+            }
+        },
+        "workType": {
+            "id": 30,
+            "name": "1 - Onsite",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/30"
+            }
+        },
+        "billTime": "DoNotBill",
+        "billExpense": "DoNotBill",
+        "billProduct": "DoNotBill",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "itsupport@stanbroke.com",
+        "notifyEmailFromName": "IT Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2020-09-09T02:07:45Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "be984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 46,
+        "name": "Projects - Stanbroke",
+        "location": {
+            "id": 19,
+            "name": "SIT - Stanbroke",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/19"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": true,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 234,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/234"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "itsupport@stanbroke.com",
+        "notifyEmailFromName": "IT Support",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 877,
+            "name": "Re-Opened"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 14,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2020-09-09T02:06:31Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "bf984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 47,
+        "name": "SIT - SRJ Walker Wayland - Support",
+        "location": {
+            "id": 20,
+            "name": "SIT - SRJ Walker Wayland",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/20"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": true,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 241,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/241"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 12,
+            "name": "StreamlineIT",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/12"
+            }
+        },
+        "workType": {
+            "id": 30,
+            "name": "1 - Onsite",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/30"
+            }
+        },
+        "billTime": "DoNotBill",
+        "billExpense": "DoNotBill",
+        "billProduct": "DoNotBill",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "itservicedesk@srjww.com.au",
+        "notifyEmailFromName": "IT Service Desk",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2021-04-08T21:30:31Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "c0984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 48,
+        "name": "Projects - SRJ Walker Wayland",
+        "location": {
+            "id": 20,
+            "name": "SIT - SRJ Walker Wayland",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/20"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 244,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/244"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": " itservicedesk@srjww.com.au",
+        "notifyEmailFromName": "IT Service Desk",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 914,
+            "name": "Re-Opened"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 14,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2020-02-26T05:41:06Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "c1984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 50,
+        "name": "Connectivity-Testing",
+        "location": {
+            "id": 11,
+            "name": "Slacks Creek",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/11"
+            }
+        },
+        "department": {
+            "id": 9,
+            "identifier": "Connectivity",
+            "name": "Connectivity",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/9"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 5,
+            "name": "Engineer",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/5"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": false,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "connectivity-notifications@techpath.com.au",
+        "notifyEmailFromName": "Connectivity Notifications",
+        "closedLoopDiscussionsFlag": false,
+        "closedLoopResolutionFlag": false,
+        "closedLoopInternalAnalysisFlag": false,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": false,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Ascending",
+        "resolutionSort": "Ascending",
+        "internalAnalysisSort": "Ascending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": false,
+        "percentageCalculation": "Manual",
+        "allSort": "Ascending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2022-08-15T01:42:42Z",
+            "updatedBy": "GraemeNoble"
+        },
+        "connectWiseId": "b6984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 51,
+        "name": "SIT - Mahercorp - Support",
+        "location": {
+            "id": 21,
+            "name": "SIT - Mahercorp",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/21"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": true,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 255,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/255"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 12,
+            "name": "StreamlineIT",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/12"
+            }
+        },
+        "workType": {
+            "id": 30,
+            "name": "1 - Onsite",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/30"
+            }
+        },
+        "billTime": "DoNotBill",
+        "billExpense": "DoNotBill",
+        "billProduct": "DoNotBill",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "helpdesk@mahercorp.com.au",
+        "notifyEmailFromName": "Helpdesk",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2023-06-29T02:42:05Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "c2984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 52,
+        "name": "Projects - Mahercorp",
+        "location": {
+            "id": 21,
+            "name": "SIT - Mahercorp",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/21"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 258,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/258"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "helpdesk@mahercorp.com.au",
+        "notifyEmailFromName": "Helpdesk",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 957,
+            "name": "Re-Opened"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 14,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2020-09-14T04:44:25Z",
+            "updatedBy": "DanRutter"
+        },
+        "connectWiseId": "c3984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 53,
+        "name": "SIT - Green Leaves - Level 2",
+        "location": {
+            "id": 18,
+            "name": "SIT - Green Leaves",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/18"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 269,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/269"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": false,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "workRole": {
+            "id": 12,
+            "name": "StreamlineIT",
+            "_info": {
+                "workRole_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workRoles/12"
+            }
+        },
+        "workType": {
+            "id": 29,
+            "name": "1 - Remote",
+            "_info": {
+                "workType_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/time/workTypes/29"
+            }
+        },
+        "billTime": "DoNotBill",
+        "billExpense": "DoNotBill",
+        "billProduct": "DoNotBill",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "helpdesk@greenleaveselc.com.au",
+        "notifyEmailFromName": "Green Leaves IT",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": false,
+        "emailConnectorReopenResourcesFlag": false,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": false,
+        "emailConnectorReopenDaysLimit": 0,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2022-05-26T00:06:36Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "bc984c91-7c6b-ee11-a41b-005056872ad9"
+    },
+    {
+        "id": 55,
+        "name": "Projects - Greenleaves",
+        "location": {
+            "id": 18,
+            "name": "SIT - Green Leaves",
+            "_info": {
+                "location_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/locations/18"
+            }
+        },
+        "department": {
+            "id": 13,
+            "identifier": "SIT",
+            "name": "StreamlineIT",
+            "_info": {
+                "department_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/system/departments/13"
+            }
+        },
+        "inactiveFlag": false,
+        "signOffTemplate": {
+            "id": 1,
+            "name": "Default Signoff Template",
+            "_info": {
+                "signOffTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/serviceSignoff/1"
+            }
+        },
+        "sendToContactFlag": false,
+        "contactTemplate": {
+            "id": 273,
+            "identifier": "Service Email to Customer (Specific Status)",
+            "name": "Closed Loop Template",
+            "type": "Specific",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/273"
+            }
+        },
+        "sendToResourceFlag": false,
+        "projectFlag": true,
+        "showDependenciesFlag": true,
+        "showEstimatesFlag": true,
+        "billTicketsAfterClosedFlag": false,
+        "billTicketSeparatelyFlag": false,
+        "billUnapprovedTimeExpenseFlag": false,
+        "overrideBillingSetupFlag": false,
+        "billTime": "NoDefault",
+        "billExpense": "NoDefault",
+        "billProduct": "NoDefault",
+        "autoAssignNewTicketsFlag": false,
+        "autoAssignNewECTicketsFlag": false,
+        "autoAssignNewPortalTicketsFlag": false,
+        "discussionsLockedFlag": true,
+        "timeEntryLockedFlag": false,
+        "notifyEmailFrom": "itprojects@greenleaveselc.com.au",
+        "notifyEmailFromName": "Green Leaves IT",
+        "closedLoopDiscussionsFlag": true,
+        "closedLoopResolutionFlag": true,
+        "closedLoopInternalAnalysisFlag": true,
+        "timeEntryDiscussionFlag": false,
+        "timeEntryResolutionFlag": true,
+        "timeEntryInternalAnalysisFlag": false,
+        "problemSort": "Descending",
+        "resolutionSort": "Descending",
+        "internalAnalysisSort": "Descending",
+        "emailConnectorAllowReopenClosedFlag": true,
+        "emailConnectorReopenStatus": {
+            "id": 1012,
+            "name": "Re-Opened"
+        },
+        "emailConnectorReopenResourcesFlag": true,
+        "emailConnectorNewTicketNoMatchFlag": false,
+        "emailConnectorNeverReopenByDaysFlag": true,
+        "emailConnectorReopenDaysLimit": 14,
+        "emailConnectorNeverReopenByDaysClosedFlag": false,
+        "emailConnectorReopenDaysClosedLimit": 0,
+        "useMemberDisplayNameFlag": false,
+        "sendToCCFlag": false,
+        "autoAssignTicketOwnerFlag": false,
+        "autoAssignLimitFlag": false,
+        "autoAssignLimitAmount": 0,
+        "closedLoopAllFlag": true,
+        "percentageCalculation": "Manual",
+        "allSort": "Descending",
+        "markFirstNoteIssueFlag": false,
+        "restrictBoardByDefaultFlag": false,
+        "sendToBundledFlag": false,
+        "_info": {
+            "lastUpdated": "2022-05-27T03:59:57Z",
+            "updatedBy": "ChrisAdams"
+        },
+        "connectWiseId": "bd984c91-7c6b-ee11-a41b-005056872ad9"
+    }
+]

@@ -1,0 +1,832 @@
+[
+    {
+        "id": 440,
+        "name": "In Progress",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 15,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "ResolutionPlan",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 74,
+            "identifier": "Ticket #[srnumber] has commenced",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/74"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2019-07-03T00:33:48Z",
+            "updatedBy": "DanRutter",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "bddef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 441,
+        "name": "Scheduled Onsite",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 25,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "NoEscalation",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 37,
+            "identifier": "Ticket #[srnumber] onsite visit has been scheduled ",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/37"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-20T01:30:40Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "bedef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 442,
+        "name": "New",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 0,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": true,
+        "defaultFlag": true,
+        "escalationStatus": "NotResponded",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 24,
+            "identifier": "Ticket #[srnumber] regarding [srsummary] has been created",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/24"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2019-06-03T03:05:35Z",
+            "updatedBy": "DanRutter",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "e1def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 443,
+        "name": ">Closed",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 90,
+        "displayOnBoard": false,
+        "inactive": false,
+        "closedStatus": true,
+        "timeEntryNotAllowed": true,
+        "defaultFlag": false,
+        "escalationStatus": "Resolved",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2018-02-20T03:34:38Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "bfdef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 444,
+        "name": "Re-Opened",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 10,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "roundRobinCatchall": false,
+        "defaultFlag": false,
+        "escalationStatus": "Responded",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2023-06-29T04:38:47Z",
+            "updatedBy": "lmullineux",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c0def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 445,
+        "name": ">Cancelled",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 95,
+        "displayOnBoard": false,
+        "inactive": false,
+        "closedStatus": true,
+        "timeEntryNotAllowed": true,
+        "defaultFlag": false,
+        "escalationStatus": "Resolved",
+        "customerPortalDescription": "This will cancel your request for service",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 76,
+            "identifier": "Ticket #[srnumber] is cancelled",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/76"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-02-20T03:34:38Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c1def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 446,
+        "name": "Assigned",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 5,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": true,
+        "defaultFlag": false,
+        "escalationStatus": "Responded",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 93,
+            "identifier": "Ticket #[srnumber] has be assigned to you",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/93"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2019-07-03T00:30:57Z",
+            "updatedBy": "DanRutter",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c2def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 447,
+        "name": "Waiting Client Response",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 30,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "NoEscalation",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 25,
+            "identifier": "Ticket #[srnumber] is waiting for your response",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/25"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-02-20T03:34:38Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c3def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 448,
+        "name": "Escalate to Team Leader",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 20,
+        "displayOnBoard": true,
+        "inactive": true,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "ResolutionPlan",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 26,
+            "identifier": "Ticket #[srnumber] from [companyterritory] has been escalated",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/26"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-09-05T23:25:14Z",
+            "updatedBy": "ChrisAdams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c4def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 449,
+        "name": "Client Responded",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 35,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "ResolutionPlan",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2018-02-20T03:34:38Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c5def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 453,
+        "name": "Parts Ordered",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 50,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "NoEscalation",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 75,
+            "identifier": "Ticket #[srnumber] parts ordered",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/75"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-06-04T06:04:41Z",
+            "updatedBy": "TAdams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c6def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 454,
+        "name": "Parts Received",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 55,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "ResolutionPlan",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 29,
+            "identifier": "Ticket #[srnumber] parts received ",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/29"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-06-04T06:04:54Z",
+            "updatedBy": "TAdams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c7def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 455,
+        "name": "Completed",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 80,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "Resolved",
+        "customerPortalDescription": "",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2018-02-20T03:34:38Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-02-20T03:34:38Z",
+            "enteredBy": "CONVERSION"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c8def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 473,
+        "name": "Quote Required",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 38,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "NoEscalation",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 38,
+            "identifier": "Ticket #[srnumber] quote required for [companyname]",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/38"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-06-04T06:05:20Z",
+            "updatedBy": "TAdams",
+            "dateEntered": "2018-02-20T06:16:32Z",
+            "enteredBy": "tadams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "c9def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 474,
+        "name": "Closed Loop Template",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 99,
+        "displayOnBoard": false,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "ResolutionPlan",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 71,
+            "identifier": "Ticket #[srnumber] regarding [srsummary] has been updated",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/71"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-04-23T22:50:54Z",
+            "updatedBy": "CAdams",
+            "dateEntered": "2018-02-20T07:26:32Z",
+            "enteredBy": "tadams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "cadef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 556,
+        "name": "Waiting 3rd Party Response",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 31,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "NoEscalation",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2018-03-20T03:04:26Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-03-20T03:03:30Z",
+            "enteredBy": "tadams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "cbdef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 557,
+        "name": "To Be Scheduled",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 23,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "ResolutionPlan",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 78,
+            "identifier": "Ticket#[srnumber] needs to be scheduled",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/78"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-20T03:06:01Z",
+            "updatedBy": "tadams",
+            "dateEntered": "2018-03-20T03:05:21Z",
+            "enteredBy": "tadams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "ccdef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 599,
+        "name": "Escalate to Service Coordinator",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 19,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "ResolutionPlan",
+        "customerPortalFlag": false,
+        "emailTemplate": {
+            "id": 110,
+            "identifier": "Ticket #[srnumber] from [companyterritory] has been escalated",
+            "_info": {
+                "emailTemplate_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/emailTemplates/110"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-05-29T10:04:25Z",
+            "updatedBy": "RAdams",
+            "dateEntered": "2018-05-22T06:14:59Z",
+            "enteredBy": "TAdams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "cddef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 704,
+        "name": ">Auto-Closed",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 98,
+        "displayOnBoard": false,
+        "inactive": false,
+        "closedStatus": true,
+        "timeEntryNotAllowed": true,
+        "defaultFlag": false,
+        "escalationStatus": "Resolved",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2018-07-15T22:54:49Z",
+            "updatedBy": "BrettGriffiths",
+            "dateEntered": "2018-07-15T22:54:49Z",
+            "enteredBy": "BrettGriffiths"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "cedef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 705,
+        "name": ">Closed - No Survey",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 92,
+        "displayOnBoard": false,
+        "inactive": true,
+        "closedStatus": true,
+        "timeEntryNotAllowed": true,
+        "defaultFlag": false,
+        "escalationStatus": "Resolved",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2018-10-11T03:43:40Z",
+            "updatedBy": "ChrisAdams",
+            "dateEntered": "2018-07-23T05:58:19Z",
+            "enteredBy": "TroyAdams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "cfdef36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 710,
+        "name": "Client to Collect",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 28,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "Resolved",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2021-10-19T20:54:20Z",
+            "updatedBy": "lmullineux",
+            "dateEntered": "2018-07-30T05:51:35Z",
+            "enteredBy": "TroyAdams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "d0def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 716,
+        "name": "Scheduled",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 24,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "NoEscalation",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2019-06-03T01:02:27Z",
+            "updatedBy": "DanRutter",
+            "dateEntered": "2018-09-05T04:07:01Z",
+            "enteredBy": "BrettGriffiths"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "d1def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 750,
+        "name": "Completed - No Survey",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 82,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "Resolved",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2022-07-11T08:43:43Z",
+            "updatedBy": "ChrisAdams",
+            "dateEntered": "2018-10-08T21:03:58Z",
+            "enteredBy": "ChrisAdams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "d2def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 758,
+        "name": "New (RMM)",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 1,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": true,
+        "defaultFlag": false,
+        "escalationStatus": "NotResponded",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2018-10-15T03:39:22Z",
+            "updatedBy": "BrettGriffiths",
+            "dateEntered": "2018-10-15T03:39:04Z",
+            "enteredBy": "BrettGriffiths"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "d3def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 762,
+        "name": "Waiting - Monitoring Ticket",
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "sortOrder": 29,
+        "displayOnBoard": true,
+        "inactive": false,
+        "closedStatus": false,
+        "timeEntryNotAllowed": false,
+        "defaultFlag": false,
+        "escalationStatus": "NoEscalation",
+        "customerPortalFlag": false,
+        "_info": {
+            "lastUpdated": "2021-10-19T20:54:13Z",
+            "updatedBy": "lmullineux",
+            "dateEntered": "2018-10-17T23:52:47Z",
+            "enteredBy": "ChrisAdams"
+        },
+        "saveTimeAsNote": false,
+        "connectWiseId": "d4def36b-25c8-ef11-a446-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    }
+]

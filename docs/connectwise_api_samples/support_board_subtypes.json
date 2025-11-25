@@ -1,0 +1,563 @@
+[
+    {
+        "id": 56,
+        "name": "AD Server",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:25:55Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "49f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 57,
+        "name": "Backup",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220,
+            221
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2021-06-24T23:14:38Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "4af69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 58,
+        "name": "Security",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220,
+            221
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:45:05Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "4bf69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 59,
+        "name": "File Server",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:32:51Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "4cf69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 60,
+        "name": "Terminal Server",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:45:21Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "4df69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 61,
+        "name": "Operating System",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220,
+            221
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:34:36Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "4ef69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 62,
+        "name": "Hardware",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220,
+            221
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:33:22Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "4ff69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 63,
+        "name": "Power",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220,
+            221
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2019-05-21T04:59:30Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "50f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 64,
+        "name": "Email",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220,
+            221
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-09-17T22:53:57Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "51f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 65,
+        "name": "Peripherals",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            221,
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2020-12-10T01:20:31Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "52f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 66,
+        "name": "VPN",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            221
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2021-09-21T04:21:48Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "53f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 67,
+        "name": "Router",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:35:05Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "54f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 68,
+        "name": "Switch",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:45:14Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "55f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 69,
+        "name": "Firewall",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:33:14Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "56f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 70,
+        "name": "NAS",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:33:39Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "57f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 71,
+        "name": "UPS",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:45:26Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "58f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 72,
+        "name": "SAN",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:35:11Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "59f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 73,
+        "name": "Printer",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            220,
+            221,
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-09-20T03:50:30Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "5af69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 74,
+        "name": "WiFi",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            221,
+            222
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-09-12T03:39:43Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "5bf69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 75,
+        "name": "Workplace_",
+        "inactiveFlag": true,
+        "typeAssociationIds": [
+            223
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2021-06-03T21:12:34Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "fff69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 76,
+        "name": "Citrix",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            223
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2020-11-05T00:14:55Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "5cf69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 77,
+        "name": "VMware",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            223
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:45:34Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "5df69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 78,
+        "name": "HyperV",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            223
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-03-06T04:33:34Z",
+            "updatedBy": "tadams"
+        },
+        "connectWiseId": "5ef69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 79,
+        "name": "Office",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            223,
+            300
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2021-06-03T21:14:12Z",
+            "updatedBy": "lmullineux"
+        },
+        "connectWiseId": "5ff69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    },
+    {
+        "id": 80,
+        "name": "Web Browser",
+        "inactiveFlag": false,
+        "typeAssociationIds": [
+            223
+        ],
+        "board": {
+            "id": 21,
+            "name": "Support",
+            "_info": {
+                "board_href": "https://manage.techpath.com.au/v4_6_release/apis/3.0/service/boards/21"
+            }
+        },
+        "_info": {
+            "lastUpdated": "2018-09-19T04:42:29Z",
+            "updatedBy": "BrettGriffiths"
+        },
+        "connectWiseId": "60f69949-385e-f011-a450-005056872ad9",
+        "parentConnectWiseId": "b2984c91-7c6b-ee11-a41b-005056872ad9",
+        "parentId": 21
+    }
+]
