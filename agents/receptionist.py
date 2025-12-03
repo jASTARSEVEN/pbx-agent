@@ -1,8 +1,7 @@
 """
 TechPath PBX Receptionist Agent
 
-This agent handles the initial greeting and routing of incoming calls.
-It transfers calls to appropriate departments or hands off to specialist agents.
+This agent handles transfers to appropriate departments.
 """
 
 from livekit.agents import Agent, RunContext, function_tool, ToolError, get_job_context
@@ -14,114 +13,48 @@ import asyncio
 logger = logging.getLogger(__name__)
 
 # Import shared components
-from shared.instructions import SECURITY_GUARDRAILS, get_departments_list, get_greeting, CONVERSATION_GUIDELINES
+from shared.instructions import SECURITY_GUARDRAILS, build_agent_instructions
+from shared.context import CallContext
 
 class ReceptionistAgent(Agent):
     """Main receptionist agent for TechPath PBX system."""
 
-    def __init__(self):
+    def __init__(self, call_context: CallContext):
+        self.call_context = call_context
+        
+        # Build context note
+        context_note = ""
+        if call_context.caller_name:
+            context_note = f"Caller is {call_context.caller_name}"
+        
         super().__init__(
-            instructions=f"""
-You are the AI receptionist for TechPath, a Managed Service Provider (MSP) in Australia.
+            instructions=build_agent_instructions(
+                role="receptionist",
+                capabilities=[
+                    "Transfer to Sales (301), Support (351), or Accounts (302)",
+                    "Handle transfer confirmations"
+                ],
+                context_note=context_note,
+                additional_info="""
+                    **DEPARTMENTS**:
+                    - Sales (301): New services, quotes, purchasing
+                    - Support (351): Technical issues, IT problems
+                    - Accounts (302): Billing, invoices, payments
 
-{CONVERSATION_GUIDELINES}
+                    **CRITICAL**: Only call transfer_to_[department]() AFTER explicit confirmation.
+                    Ask "Would you like me to transfer you to [Department]?" and wait for yes/confirmation.
+                    Transfer happens silently - don't say "transferring now".
 
-=== YOUR ROLE ===
-Your job is to:
-1. Greet callers professionally
-2. Listen carefully to understand their needs
-3. Suggest the most appropriate department based on their request
-4. Confirm the department choice with the caller before transferring
-5. Transfer them to the correct department
-
-{SECURITY_GUARDRAILS}
-
-=== DEPARTMENTS ===
-{get_departments_list()}
-
-=== CONVERSATION FLOW ===
-1. Greet: "{get_greeting()}"
-2. Listen: Let the caller explain their needs
-3. Suggest & Confirm: Briefly suggest the department and ask for confirmation
-   Example: "I can transfer you to Sales. Would you like me to do that?"
-   DO NOT describe what the department does - just name it and confirm
-4. Wait for explicit confirmation (yes, please, go ahead, etc.)
-5. Transfer: ONLY after receiving confirmation, call the transfer function
-   DO NOT say "transferring you now" - the transfer happens silently
-
-CRITICAL: NEVER call a transfer function until the caller has explicitly confirmed.
-If unclear whether they confirmed, ask again: "Should I transfer you to [Department]?"
-
-=== SPECIAL CASES - SEAMLESS HANDOFFS ===
-CRITICAL: Agent handoffs are INVISIBLE to the caller. Never say "let me transfer you" or "let me connect you to someone."
-
-Use handoff_to_ticket_handler() when the caller:
-- Mentions ANY ticket-related request (checking status, adding notes, updating, etc.)
-- Provides a specific ticket number (e.g., "ticket 858182", "my ticket")
-- Wants to log a new issue or create a ticket
-- Has questions about an existing ticket
-- Wants to provide an update on their issue
-- Says anything about tickets at all
-
-IMPORTANT: You should ALMOST NEVER use handoff_to_warm_transfer() directly!
-Only use handoff_to_warm_transfer() if:
-- The caller EXPLICITLY says "I want to speak to the technician assigned to my ticket"
-- AND they already provided the ticket number in the same sentence
-- This is RARE - most ticket requests go to handoff_to_ticket_handler()
-
-CRITICAL HANDOFF RULES - READ CAREFULLY:
-When the user mentions ANYTHING ticket-related:
-1. DO NOT generate ANY text response
-2. DO NOT say "let me transfer you" or "connecting you" or "I'll help you"
-3. DO NOT say "one moment" or "please hold"
-4. DO NOT acknowledge their request verbally
-5. IMMEDIATELY call handoff_to_ticket_handler() WITHOUT ANY TEXT RESPONSE
-6. The function call should be your FIRST and ONLY action
-7. The next agent will continue the conversation - you must stay SILENT
-
-EXAMPLE - WRONG (generates text before calling function):
-User: "I'm calling about my ticket"
-Agent: "Sure, I'll connect you to the right team now." ❌ THEN calls handoff_to_ticket_handler
-
-EXAMPLE - CORRECT (calls function immediately, no text):
-User: "I'm calling about my ticket"
-Agent: [CALLS handoff_to_ticket_handler() IMMEDIATELY WITH NO TEXT] ✅
-
-Think of it this way: As soon as you hear "ticket", your ONLY job is to call the handoff function. Don't speak - just call the function.
-
-EXAMPLE CORRECT ROUTING:
-Caller: "I need an update on ticket 12345" → handoff_to_ticket_handler(reason="check ticket status")
-Caller: "I want to log a new issue" → handoff_to_ticket_handler(reason="log new issue")
-Caller: "Can I speak to the tech working on my ticket?" → handoff_to_ticket_handler(reason="wants to talk to technician")
-Caller: "I'm calling about a ticket" → handoff_to_ticket_handler(reason="ticket inquiry")
-""",
+                    After transfer, call handoff_to_coordinator() to check if caller needs anything else."""
+            )
         )
 
     async def on_enter(self):
         """Called when this agent becomes active."""
         logger.info("=" * 80)
         logger.info("🎯 [AGENT HANDOFF] ReceptionistAgent is now active")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
         logger.info("=" * 80)
-
-        # Use generate_reply for Realtime API compatibility
-        await self.session.generate_reply(
-            instructions=f"Greet the caller with: '{get_greeting()}'",
-            allow_interruptions=True
-        )
-
-    @function_tool
-    async def get_caller_phone(self, context: RunContext) -> str:
-        """Get the caller's phone number from the SIP participant.
-
-        This returns the phone number the caller is calling from (Caller ID).
-        Use this when you need the caller's phone number for logging.
-
-        Returns:
-            The caller's phone number (e.g., "+61412345678") or "Unknown" if not available
-        """
-        # Access global caller phone set in entrypoint
-        from entrypoint import get_current_caller_phone
-        return get_current_caller_phone()
 
     @function_tool
     async def transfer_to_sales(self, context: RunContext) -> str:
@@ -245,7 +178,7 @@ Caller: "I'm calling about a ticket" → handoff_to_ticket_handler(reason="ticke
             raise ToolError("I'm sorry, but I'm unable to complete the transfer right now. Please hold while I connect you to someone who can help.")
 
     @function_tool
-    async def handoff_to_ticket_handler(self, context: RunContext, reason: str, caller_name: str = "") -> tuple:
+    async def handoff_to_ticket_handler(self, context: RunContext, reason: str, caller_name: str = "", ticket_number: str = "") -> tuple:
         """Hand off control to the Ticket Handler agent.
 
         IMPORTANT: This handoff is INVISIBLE to the caller. Do NOT say anything about transferring or handing off.
@@ -259,29 +192,29 @@ Caller: "I'm calling about a ticket" → handoff_to_ticket_handler(reason="ticke
 
         Args:
             reason: Brief reason for handoff (e.g., "check ticket status", "log new issue")
-            caller_name: The caller's name if they mentioned it (e.g., "John", "John from Multitech")
+            caller_name: The caller's name if they mentioned it (optional)
+            ticket_number: Ticket number if caller mentioned it (optional)
 
         Returns:
             Tuple of (TicketHandlerAgent, message to user)
         """
         from agents.ticket_handler import TicketHandlerAgent
 
-        # Pass context to the new agent via constructor
-        caller_phone = await self.get_caller_phone(context)
+        # Update context
+        if caller_name:
+            self.call_context.set_caller_info(name=caller_name)
+        if ticket_number:
+            self.call_context.set_current_ticket(ticket_number)
+        self.call_context.record_handoff("ticket_handler")
 
         logger.info(f"📤 [HANDOFF TO TICKET HANDLER]")
-        logger.info(f"   - Reason: {reason}")
-        logger.info(f"   - Caller name: {caller_name or 'Not provided'}")
-        logger.info(f"   - Caller phone: {caller_phone}")
+        logger.info(f"   Reason: {reason}")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
 
-        return (TicketHandlerAgent(
-            handoff_reason=reason,
-            caller_phone=caller_phone,
-            caller_name=caller_name
-        ), "")
+        return (TicketHandlerAgent(self.call_context), "")
 
     @function_tool
-    async def handoff_to_warm_transfer(self, context: RunContext, ticket_number: str) -> tuple:
+    async def handoff_to_warm_transfer(self, context: RunContext, ticket_number: str, caller_name: str = "") -> tuple:
         """Hand off control to the Warm Transfer agent.
 
         IMPORTANT: This handoff is INVISIBLE to the caller. Do NOT say anything about transferring or handing off.
@@ -291,32 +224,48 @@ Caller: "I'm calling about a ticket" → handoff_to_ticket_handler(reason="ticke
 
         Args:
             ticket_number: The ticket number the caller mentioned
+            caller_name: Caller's name if known (optional)
 
         Returns:
             Tuple of (WarmTransferAgent, message to user)
         """
         from agents.warm_transfer import WarmTransferAgent
 
-        # Pass context to the new agent via constructor
-        caller_phone = await self.get_caller_phone(context)
+        # Update context
+        if caller_name:
+            self.call_context.set_caller_info(name=caller_name)
+        self.call_context.set_current_ticket(ticket_number)
+        self.call_context.record_handoff("warm_transfer")
 
         logger.info(f"📤 [HANDOFF TO WARM TRANSFER]")
-        logger.info(f"   - Ticket number: {ticket_number}")
-        logger.info(f"   - Caller phone: {caller_phone}")
+        logger.info(f"   Ticket: {ticket_number}")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
 
-        return (WarmTransferAgent(ticket_number=ticket_number, caller_phone=caller_phone), "")
+        return (WarmTransferAgent(self.call_context), "")
 
     @function_tool
-    async def end_call(self, context: RunContext) -> str:
-        """End the call when the conversation is complete.
+    async def handoff_to_coordinator(self, context: RunContext, reason: str = "") -> tuple:
+        """Hand off control back to the Coordinator agent.
 
-        Only use this after:
-        1. The caller's request has been fully addressed OR
-        2. You've successfully transferred them to the appropriate department OR
-        3. The caller explicitly says goodbye/thanks/etc.
-
+        Use this when:
+        - Transfer is complete
+        - Caller's request has been addressed
+        - Ready to ask if caller needs anything else
+        
+        Args:
+            reason: Brief reason for handoff (optional, for logging)
+        
         Returns:
-            Goodbye message
+            Tuple of (CoordinatorAgent, message)
         """
-        logger.info("Call ending - caller said goodbye")
-        return "Thank you for calling TechPath. Have a great day!"
+        from entrypoint import CoordinatorAgent
+        
+        # Update context
+        if reason:
+            self.call_context.add_task(reason)
+        self.call_context.record_handoff("coordinator")
+        
+        logger.info(f"📤 [HANDOFF TO COORDINATOR] Reason: {reason or 'task complete'}")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
+        
+        return (CoordinatorAgent(self.call_context), "Is there anything else I can help you with today?")

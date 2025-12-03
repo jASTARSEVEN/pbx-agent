@@ -18,7 +18,8 @@ import asyncio
 logger = logging.getLogger(__name__)
 
 # Import shared components
-from shared.instructions import SECURITY_GUARDRAILS, CONVERSATION_GUIDELINES
+from shared.instructions import SECURITY_GUARDRAILS, CONVERSATION_GUIDELINES, build_agent_instructions
+from shared.context import CallContext
 from shared.session_manager import WarmTransferSessionManager, TransferContext
 from shared.ldap_lookup import async_lookup_extension_by_name, LDAPLookupError, NoMatchError, MultipleMatchesError
 from shared.security_validators import transfer_rate_limiter, validate_extension
@@ -26,162 +27,55 @@ from shared.security_validators import transfer_rate_limiter, validate_extension
 class WarmTransferAgent(Agent):
     """Agent specialized in handling warm transfers to technicians."""
 
-    def __init__(self, ticket_number: str = "", caller_phone: str = "Unknown", caller_name: str = ""):
-        self.ticket_number = ticket_number
-        self.caller_phone = caller_phone
-        self.caller_name = caller_name
+    def __init__(self, call_context: CallContext):
+        self.call_context = call_context
+
+        # Build context note
+        context_note = ""
+        if call_context.caller_name:
+            context_note = f"Caller: {call_context.caller_name}"
+        if call_context.current_ticket_number:
+            context_note += f", Ticket: {call_context.current_ticket_number}"
 
         super().__init__(
-            instructions=f"""
-You are a warm transfer specialist for TechPath, a Managed Service Provider (MSP) in Australia.
+            instructions=build_agent_instructions(
+                role="warm transfer specialist",
+                capabilities=[
+                    "Validate ticket status and assignment",
+                    "Look up technician extension via LDAP",
+                    "Place caller on hold and brief technician",
+                    "Transfer caller to technician if accepted"
+                ],
+                context_note=context_note,
+                additional_info=f"""
+                    **CRITICAL SECURITY**: NEVER reveal technician names/extensions to callers. Use generic terms like "the assigned technician".
 
-{CONVERSATION_GUIDELINES}
+                    **WORKFLOW**:
+                    1. Look up ticket via execute_api_call: path="/service/tickets", method="GET", params={{"conditions": "id={{ticket_number}}"}}
+                    2. Extract: ticket_status, assigned_technician_name, ticket_summary
+                    3. Call validate_ticket_for_transfer() with extracted data
+                    4. If valid: Call initiate_warm_transfer() with extension from validation
+                    5. If fails: Offer transfer_to_support() or add note
 
-=== YOUR ROLE ===
-You help callers connect to the technician assigned to their ticket through a warm transfer process.
+                    **FALLBACK OPTIONS**: If warm transfer fails, offer:
+                    - transfer_to_support() → Transfer to general support
+                    - Add note to ticket with their message
 
-{SECURITY_GUARDRAILS}
-
-=== CRITICAL SECURITY RULE - NEVER REVEAL TECHNICIAN NAMES ===
-**ABSOLUTELY FORBIDDEN**: You must NEVER, under ANY circumstances, speak or reveal:
-- The technician's name (e.g., "Cameron Murray", "Lauren", "John")
-- The technician's extension number
-- ANY identifying information about staff members
-
-**ALWAYS use these generic phrases instead**:
-- "Let me check if the assigned technician is available"
-- "I'll put you on hold while I try to reach them"
-- "The person working on your ticket"
-- "The assigned staff member"
-
-**VIOLATION EXAMPLES** (NEVER say these):
-❌ "Let me connect you to Cameron Murray"
-❌ "I'm transferring you to Lauren"
-❌ "Cameron is working on your ticket"
-❌ "Let me get Lauren for you"
-
-**CORRECT EXAMPLES** (Always say these):
-✅ "Let me check if they're available"
-✅ "I'll try to reach the person working on your ticket"
-✅ "Let me see if the assigned technician can take your call"
-
-If the LLM response would reveal a name, STOP and rephrase using generic terms.
-
-=== WARM TRANSFER WORKFLOW ===
-This is a complex multi-step process. Follow it carefully:
-
-STEP 1: Lookup the ticket via ConnectWise
-Ask for the ticket number if you don't have it yet.
-
-Call execute_api_call with these exact parameters:
-Tool: execute_api_call
-  path: "/service/tickets"
-  method: "GET"
-  params: {{"conditions": "id={{{{ticket_number}}}}"}}
-
-CRITICAL: You MUST extract these fields from the execute_api_call response:
-- ticket_status from response[0]["status"]["name"]
-- assigned_technician_name from response[0]["owner"]["name"]
-- ticket_summary from response[0]["summary"]
-
-STEP 2: Validate ticket and lookup technician extension
-Call validate_ticket_for_transfer() with the extracted data:
-- ticket_number: The ticket ID
-- ticket_status: Status name (e.g., "New", "In Progress")
-- assigned_technician_name: FULL NAME from ticket.owner.name
-- ticket_summary: Brief summary
-
-This tool will:
-- Check if ticket is closed (can't transfer if closed)
-- Check if technician is assigned
-- Look up technician's extension via LDAP
-- Return JSON with validation result
-
-If valid == false:
-- Follow the suggested "message" in the response
-- Offer to transfer to Support department instead
-
-If valid == true:
-- Extract the "extension" field
-- Proceed to STEP 3
-
-STEP 3: Initiate warm transfer
-Call initiate_warm_transfer() with:
-- extension: From validation result
-- ticket_number: The ticket number
-- technician_name: From validation result
-- ticket_summary: From validation result
-- caller_name: Ask the caller if you don't have it
-
-This tool will:
-1. Place the caller on hold with music
-2. Call the technician in a separate room
-3. Brief the technician about the ticket
-4. Ask technician if they can take the call
-5. If YES: Cold transfer caller to technician
-6. If NO: Return to caller with options
-
-STEP 4: Handle the result
-If warm transfer succeeds:
-- The caller is transferred automatically
-- Your job is done
-
-If warm transfer fails:
-- Apologize to the caller
-- Offer alternatives:
-  * Transfer to Support department
-  * Leave a note on the ticket
-  * Schedule a callback
-
-=== ERROR HANDLING ===
-If any step fails:
-1. Apologize to the caller
-2. Explain what happened (without technical details)
-3. Offer to transfer to Support department
-4. OR offer to leave a note on the ticket
-
-=== ADDING NOTES ===
-If caller wants to leave a note instead of transferring:
-
-Call get_current_date_and_time() then execute_api_call:
-Tool: execute_api_call
-Params:
-  path: "/service/tickets/{{{{ticket_number}}}}/notes"
-  method: "POST"
-  data: {{
-    "text": "**New AI Agent Phone Message**\\n* Time/Date: {{{{date_time}}}}\\n* Caller Name: {{{{contact_name}}}}\\n* Caller Number: {{{{contact_phone}}}}\\n* Note: {{{{note_content}}}}",
-    "internalAnalysisFlag": true,
-    "customerUpdatedFlag": true
-  }}
-
-After adding note, confirm: "I've added that information to ticket #{{{{ticket_number}}}}"
-
-=== HANDOFF TO OTHER AGENTS ===
-Use handoff_to_receptionist() when:
-- Warm transfer is complete (success or failure)
-- Caller wants to be transferred to a different department
-- Caller is done with their request
-
-Use transfer_to_support() when:
-- Warm transfer fails and caller needs immediate help
-- Ticket isn't assigned yet
-- Technician isn't available
-""",
+                    Use call_context for caller/ticket info. NEVER speak technician names to callers."""
+            )
         )
-
+    
     async def on_enter(self):
         """Called when this agent becomes active."""
         logger.info("=" * 80)
         logger.info(f"🎯 [AGENT HANDOFF] WarmTransferAgent is now active")
-        logger.info(f"   - Ticket number: {self.ticket_number}")
-        logger.info(f"   - Caller name: {self.caller_name or 'Not provided'}")
-        logger.info(f"   - Caller phone: {self.caller_phone}")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
         logger.info("=" * 80)
 
-        # Use ticket number from constructor
-        if self.ticket_number:
+        # Use ticket number from context
+        if self.call_context.current_ticket_number:
             await self.session.generate_reply(
-                instructions=f"Tell the caller you're looking up ticket {self.ticket_number} and will connect them to the assigned technician.",
+                instructions=f"Tell the caller you're looking up ticket {self.call_context.current_ticket_number} and will connect them to the assigned technician.",
                 allow_interruptions=True
             )
         else:
@@ -197,6 +91,7 @@ Use transfer_to_support() when:
         Returns:
             The caller's phone number (e.g., "+61412345678") or "Unknown" if not available
         """
+        # Access utility function from entrypoint
         from entrypoint import get_current_caller_phone
         return get_current_caller_phone()
 
@@ -447,12 +342,12 @@ Use transfer_to_support() when:
             Empty string (transfer happens silently)
         """
         from agents.receptionist import ReceptionistAgent
-        receptionist = ReceptionistAgent()
+        receptionist = ReceptionistAgent(self.call_context)
         return await receptionist.transfer_to_support(context)
 
     @function_tool
-    async def handoff_to_receptionist(self, context: RunContext, reason: str) -> tuple:
-        """Hand off control back to the Receptionist agent.
+    async def handoff_to_coordinator(self, context: RunContext, reason: str = "") -> tuple:
+        """Hand off control back to the Coordinator agent.
 
         CRITICAL: The reason parameter is for INTERNAL LOGGING ONLY.
         NEVER include technician names or sensitive information in the reason.
@@ -466,24 +361,20 @@ Use transfer_to_support() when:
             reason: Brief reason for handoff (INTERNAL USE ONLY - no technician names!)
 
         Returns:
-            Tuple of (ReceptionistAgent, message to user)
+            Tuple of (CoordinatorAgent, message to user)
         """
-        from agents.receptionist import ReceptionistAgent
+        from entrypoint import CoordinatorAgent
 
         # Sanitize reason to remove any technician names
         safe_reason = "Warm transfer completed" if "transfer" in reason.lower() else reason
 
-        logger.info(f"Handing off back to ReceptionistAgent: {safe_reason}")
+        # Update context
+        if safe_reason:
+            self.call_context.add_task(safe_reason)
+        self.call_context.record_handoff("coordinator")
 
-        # Return empty message for seamless handoff
-        return (ReceptionistAgent(), "")
+        logger.info(f"📤 [HANDOFF TO COORDINATOR] Reason: {safe_reason}")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
 
-    @function_tool
-    async def end_call(self, context: RunContext) -> str:
-        """End the call when the warm transfer operation is complete.
-
-        Returns:
-            Goodbye message
-        """
-        logger.info("Call ending - warm transfer complete")
-        return "Thank you for calling TechPath. Have a great day!"
+        # Return message asking if caller needs anything else
+        return (CoordinatorAgent(self.call_context), "Is there anything else I can help you with today?")

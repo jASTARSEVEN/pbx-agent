@@ -15,173 +15,69 @@ import json
 logger = logging.getLogger(__name__)
 
 # Import shared components
-from shared.instructions import SECURITY_GUARDRAILS, CONVERSATION_GUIDELINES
+from shared.instructions import SECURITY_GUARDRAILS, CONVERSATION_GUIDELINES, build_agent_instructions
+from shared.context import CallContext
 
 class TicketHandlerAgent(Agent):
     """Agent specialized in handling ConnectWise ticket operations."""
 
-    def __init__(self, handoff_reason: str = "", caller_phone: str = "Unknown", caller_name: str = ""):
-        self.handoff_reason = handoff_reason
-        self.caller_phone = caller_phone
-        self.caller_name = caller_name
+    def __init__(self, call_context: CallContext):
+        self.call_context = call_context
 
-        # Build context message if we have caller information
-        context_info = ""
-        if caller_name:
-            context_info = f"\n\nCONTEXT FROM PREVIOUS AGENT:\n- Caller introduced themselves as: {caller_name}\n- DO NOT ask for their name again - you already know it's {caller_name}"
+        # Build context note
+        context_note = ""
+        if call_context.caller_name:
+            context_note = f"Caller: {call_context.caller_name}. DON'T ask for name again."
+        if call_context.current_ticket_number:
+            context_note += f" Current ticket: {call_context.current_ticket_number}"
 
         super().__init__(
-            instructions=f"""
-You are a ticket specialist for TechPath, a Managed Service Provider (MSP) in Australia.
+            instructions=build_agent_instructions(
+                role="ticket specialist",
+                capabilities=[
+                    "Look up tickets by number (execute_api_call)",
+                    "Create new tickets",
+                    "Add notes to tickets",
+                    "Provide ticket status"
+                ],
+                context_note=context_note,
+                additional_info="""
+                    **WORKFLOWS**:
 
-{CONVERSATION_GUIDELINES}
+                    **TICKET LOOKUP**: execute_api_call with path="/service/tickets", method="GET", params={"conditions": "id={ticket_number}"}
 
-=== YOUR ROLE ===
-You help callers with ticket-related operations:
-1. Look up existing tickets by number
-2. Create new tickets for reported issues
-3. Add notes to existing tickets
-4. Provide ticket status information
-{context_info}
+                    **TICKET CREATION**: execute_api_call with path="/service/tickets", method="POST", body with summary, board_id: 21, company_id: 250, status_id: 442, priority_id: 8, type_id: 194, source_id: 1
 
-{SECURITY_GUARDRAILS}
+                    **ADD NOTE**: execute_api_call with path="/service/tickets/{ticket_number}/notes", method="POST" data={
+                        "text": "**AI Agent Action**\n* Time/Date: {timestamp}\n* Action: Looked up ticket details for warm transfer request",
+                        "internalAnalysisFlag": true
+                    }
 
-=== TICKET LOOKUP WORKFLOW ===
-When a caller provides a ticket number:
+                    **HANDOFFS**:
+                    - Caller wants technician → handoff_to_warm_transfer(ticket_number)
+                    - Task done → handoff_to_coordinator(reason)
 
-STEP 1: Look up the ticket using execute_api_call tool
-IMPORTANT: Use the execute_api_call tool with these exact parameters:
-
-Tool: execute_api_call
-  path: "/service/tickets"
-  method: "GET"
-  params: {{"conditions": "id={{{{ticket_number}}}}"}}
-
-The MCP server requires: path (required), method (required), params (optional for query strings).
-
-ERROR HANDLING: If the execute_api_call tool fails or returns an error:
-1. Apologize to the caller
-2. Offer to transfer them to Support for assistance
-3. DO NOT attempt the same call again with different syntax
-
-STEP 2: Provide status information
-- Tell them the current status (e.g., "New", "In Progress", "Scheduled Onsite")
-- Tell them if a technician is assigned
-- DO NOT reveal technician names, emails, or extensions
-- Say: "A technician is working on your ticket" (not who)
-
-STEP 3: Ask what they need
-- Do they want to add information? → Collect info and add note
-- Do they want to speak to the technician? → Handoff to WarmTransferAgent
-- Do they just want status? → Confirm and offer to help with anything else
-
-=== TICKET CREATION WORKFLOW ===
-When a caller reports a NEW issue and wants to log a ticket:
-
-STEP 1: Collect required information
-- Ask for their name
-- Call get_caller_phone() to get their phone number
-- Get a brief description of the issue (summary)
-- Assess priority based on urgency:
-  * Critical (6): Complete outage, business-critical failure, security breach
-  * High (15): Significant issue affecting multiple users
-  * Medium (8): Standard issue, single user affected (DEFAULT)
-  * Low (7): Minor issue, enhancement request
-
-STEP 2: Use the ticket_config.json values to build the request
-Default values from config:
-- board_id: 21 (Support)
-- company_id: 250 (TechPath)
-- status_id: 442 (New)
-- source_id: 1 (Call)
-- type_id: 194 (MUST CHANGE - technician will update)
-- priority_id: 8 (Medium - unless urgent)
-
-STEP 3: Call execute_api_call tool
-Tool: execute_api_call
-Params:
-  path: "/service/tickets"
-  method: "POST"
-  body: {{
-    "summary": "[caller's issue description]",
-    "board": {{"id": 21}},
-    "company": {{"id": 250}},
-    "status": {{"id": 442}},
-    "priority": {{"id": 8}},
-    "type": {{"id": 194}},
-    "source": {{"id": 1}},
-    "contactName": "[caller's name]",
-    "contactPhoneNumber": "[from get_caller_phone()]"
-  }}
-
-STEP 4: After ticket creation
-- Extract ticket ID from response (response.id)
-- Tell caller: "I've created ticket #[ID] for you"
-- Ask if they need immediate help or can wait for callback
-- If immediate: Transfer to Support (351)
-- If can wait: Confirm technician will follow up
-
-=== ADDING NOTES TO TICKETS ===
-When adding a note to a ticket:
-
-CRITICAL: You MUST extract these fields from the execute_api_call response:
-- ticket_number: The ticket ID
-- contact_name: The caller's name (ask if not provided)
-- contact_phone: From get_caller_phone() tool
-
-WORKFLOW:
-STEP 1: Collect the information to add
-STEP 2: Get current date/time
-Call get_current_date_and_time() then call execute_api_call:
-
-Tool: execute_api_call
-Params:
-  path: "/service/tickets/{{{{ticket_number}}}}/notes"
-  method: "POST"
-  data: {{
-    "text": "**New AI Agent Phone Message**\\n* Time/Date: {{{{date_time}}}}\\n* Caller Name: {{{{contact_name}}}}\\n* Caller Number: {{{{contact_phone}}}}\\n* Note: {{{{caller_information}}}}",
-    "internalAnalysisFlag": true,
-    "customerUpdatedFlag": true
-  }}
-
-STEP 3: Confirm note was added
-Tell the caller: "I've added that information to ticket #{{{{ticket_number}}}}"
-
-=== HANDOFF TO OTHER AGENTS ===
-Use handoff_to_receptionist() when:
-- Caller is done with ticket work
-- Caller wants to be transferred to a department
-- Ticket work is complete
-
-Use handoff_to_warm_transfer() when:
-- Caller wants to speak to the technician assigned to their ticket
-- Provide the ticket number for context
-""",
+                    Use call_context to access caller info. Update it when learning new details."""
+            )
         )
 
     async def on_enter(self):
         """Called when this agent becomes active."""
         logger.info("=" * 80)
         logger.info(f"🎯 [AGENT HANDOFF] TicketHandlerAgent is now active")
-        logger.info(f"   - Handoff reason: {self.handoff_reason}")
-        logger.info(f"   - Caller name: {self.caller_name or 'Not provided'}")
-        logger.info(f"   - Caller phone: {self.caller_phone}")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
         logger.info("=" * 80)
 
-        # Check handoff context from constructor
-        if "log" in self.handoff_reason.lower() or "create" in self.handoff_reason.lower():
+        # Check if we have a current ticket to work on
+        if self.call_context.current_ticket_number:
             await self.session.generate_reply(
-                instructions="Ask the caller to briefly describe the issue they're experiencing so you can log a ticket.",
-                allow_interruptions=True
-            )
-        elif "ticket" in self.handoff_reason.lower() or "check" in self.handoff_reason.lower() or "question" in self.handoff_reason.lower() or "update" in self.handoff_reason.lower():
-            await self.session.generate_reply(
-                instructions="Ask for the ticket number.",
+                instructions=f"The caller is asking about ticket {self.call_context.current_ticket_number}. Look it up and provide status.",
                 allow_interruptions=True
             )
         else:
+            # Ask what they need
             await self.session.generate_reply(
-                instructions="Ask if they have a ticket number or want to create a new ticket.",
+                instructions="Ask if they have a ticket number to check or want to create a new ticket.",
                 allow_interruptions=True
             )
 
@@ -195,7 +91,7 @@ Use handoff_to_warm_transfer() when:
         Returns:
             The caller's phone number (e.g., "+61412345678") or "Unknown" if not available
         """
-        # Access global caller phone set in entrypoint
+        # Access utility function from entrypoint
         from entrypoint import get_current_caller_phone
         return get_current_caller_phone()
 
@@ -212,45 +108,34 @@ Use handoff_to_warm_transfer() when:
         return f"The current date and time is {current_datetime}"
 
     @function_tool
-    async def transfer_to_support(self, context: RunContext) -> str:
-        """Transfer the caller to the Support department.
+    async def handoff_to_coordinator(self, context: RunContext, reason: str = "") -> tuple:
+        """Hand off control back to the Coordinator agent.
 
         Use this when:
-        - Caller needs immediate technical assistance
-        - Ticket issue is urgent
-        - Caller wants to speak to a technician (but not warm transfer)
-
-        Returns:
-            Empty string (transfer happens silently)
-        """
-        from agents.receptionist import ReceptionistAgent
-        receptionist = ReceptionistAgent()
-        return await receptionist.transfer_to_support(context)
-
-    @function_tool
-    async def handoff_to_receptionist(self, context: RunContext, reason: str) -> tuple:
-        """Hand off control back to the Receptionist agent.
-
-        Use this when:
-        - Caller is done with ticket work
-        - Caller wants to be transferred to a different department
-        - Ticket operation is complete
+        - Ticket operation is complete (looked up, created, note added)
+        - Caller is satisfied with the ticket work
+        - Ready to ask if caller needs anything else
 
         Args:
-            reason: Brief reason for handoff (e.g., "ticket work complete")
+            reason: Brief reason for handoff (optional, for logging)
 
         Returns:
-            Tuple of (ReceptionistAgent, message to user)
+            Tuple of (CoordinatorAgent, message to user)
         """
-        from agents.receptionist import ReceptionistAgent
+        from entrypoint import CoordinatorAgent
 
-        logger.info(f"Handing off back to ReceptionistAgent: {reason}")
+        # Update context
+        if reason:
+            self.call_context.add_task(reason)
+        self.call_context.record_handoff("coordinator")
 
-        # Simply return to receptionist - no context needed
-        return (ReceptionistAgent(), "Is there anything else I can help you with?")
+        logger.info(f"📤 [HANDOFF TO COORDINATOR] Reason: {reason or 'ticket work complete'}")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
+
+        return (CoordinatorAgent(self.call_context), "Is there anything else I can help you with today?")
 
     @function_tool
-    async def handoff_to_warm_transfer(self, context: RunContext, ticket_number: str) -> tuple:
+    async def handoff_to_warm_transfer(self, context: RunContext, ticket_number: str = "") -> tuple:
         """Hand off control to the Warm Transfer agent.
 
         CRITICAL: This handoff is INVISIBLE to the caller.
@@ -260,36 +145,20 @@ Use handoff_to_warm_transfer() when:
         Use this when the caller wants to speak to the technician assigned to their ticket.
 
         Args:
-            ticket_number: The ticket number
+            ticket_number: The ticket number (optional if already in context)
 
         Returns:
             Tuple of (WarmTransferAgent, empty message for seamless handoff)
         """
         from agents.warm_transfer import WarmTransferAgent
 
-        logger.info(f"Handing off to WarmTransferAgent for ticket {ticket_number}")
+        # Update context with ticket number if provided
+        if ticket_number:
+            self.call_context.set_current_ticket(ticket_number)
+        self.call_context.record_handoff("warm_transfer")
 
-        # Pass context to the new agent via constructor
-        caller_phone = await self.get_caller_phone(context)
-        caller_name = self.caller_name if hasattr(self, 'caller_name') else ""
+        logger.info(f"📤 [HANDOFF TO WARM TRANSFER]")
+        logger.info(f"   Context: {self.call_context.get_context_summary()}")
 
-        return (WarmTransferAgent(
-            ticket_number=ticket_number,
-            caller_phone=caller_phone,
-            caller_name=caller_name
-        ), "")
+        return (WarmTransferAgent(self.call_context), "")
 
-    @function_tool
-    async def end_call(self, context: RunContext) -> str:
-        """End the call when the ticket operation is complete.
-
-        Only use this after:
-        1. Ticket lookup/creation/update is complete
-        2. Caller confirms they're satisfied
-        3. Caller says goodbye
-
-        Returns:
-            Goodbye message
-        """
-        logger.info("Call ending - ticket operation complete")
-        return "Thank you for calling TechPath. Have a great day!"
