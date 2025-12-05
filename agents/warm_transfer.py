@@ -17,7 +17,6 @@ import asyncio
 
 logger = logging.getLogger(__name__)
 
-# Import shared components
 from shared.instructions import SECURITY_GUARDRAILS, CONVERSATION_GUIDELINES, build_agent_instructions
 from shared.context import CallContext
 from shared.session_manager import WarmTransferSessionManager, TransferContext
@@ -30,7 +29,6 @@ class WarmTransferAgent(Agent):
     def __init__(self, call_context: CallContext):
         self.call_context = call_context
 
-        # Build context note
         context_note = ""
         if call_context.caller_name:
             context_note = f"Caller: {call_context.caller_name}"
@@ -68,11 +66,10 @@ class WarmTransferAgent(Agent):
     async def on_enter(self):
         """Called when this agent becomes active."""
         logger.info("=" * 80)
-        logger.info(f"🎯 [AGENT HANDOFF] WarmTransferAgent is now active")
+        logger.info(f" [AGENT HANDOFF] WarmTransferAgent is now active")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
         logger.info("=" * 80)
 
-        # Use ticket number from context
         if self.call_context.current_ticket_number:
             await self.session.generate_reply(
                 instructions=f"Tell the caller you're looking up ticket {self.call_context.current_ticket_number} and will connect them to the assigned technician.",
@@ -91,7 +88,6 @@ class WarmTransferAgent(Agent):
         Returns:
             The caller's phone number (e.g., "+61412345678") or "Unknown" if not available
         """
-        # Access utility function from entrypoint
         from entrypoint import get_current_caller_phone
         return get_current_caller_phone()
 
@@ -197,7 +193,6 @@ class WarmTransferAgent(Agent):
                     "message": "I found an issue with the technician's extension. Let me transfer you to Support instead."
                 })
 
-            # Success - ticket is valid and open, technician found
             return json.dumps({
                 "valid": True,
                 "technician": assigned_technician_name,
@@ -243,11 +238,9 @@ class WarmTransferAgent(Agent):
             logger.info(f"Initiating warm transfer to extension {extension}")
             logger.info(f"Ticket: {ticket_number}, Technician: {technician_name}")
 
-            # Get caller information
             job_ctx = get_job_context()
             room = job_ctx.room
 
-            # Find SIP participant (caller)
             sip_participant = None
             for participant in room.remote_participants.values():
                 if "sip" in participant.identity.lower():
@@ -257,10 +250,8 @@ class WarmTransferAgent(Agent):
             if not sip_participant:
                 raise ToolError("Unable to identify the caller in the room")
 
-            # Extract caller phone from SIP participant
             caller_phone = sip_participant.identity
 
-            # Create transfer context
             transfer_ctx = TransferContext(
                 ticket_number=ticket_number,
                 technician_name=technician_name,
@@ -270,20 +261,16 @@ class WarmTransferAgent(Agent):
                 ticket_summary=ticket_summary
             )
 
-            # Check rate limiting
             if not transfer_rate_limiter.can_transfer(sip_participant.identity):
                 logger.warning(f"Rate limit exceeded for {sip_participant.identity}")
                 raise ToolError("You've reached the maximum number of transfer attempts. Please try again later, or I can transfer you to Support.")
 
-            # Create session manager and initiate warm transfer (with technician briefing)
             transfer_manager = WarmTransferSessionManager(job_ctx, room, self.session)
             result = await transfer_manager.start_warm_transfer(transfer_ctx, timeout_seconds=30)
 
             if result.get("accepted"):
-                # Technician accepted! Now perform cold transfer to their extension
                 logger.info(f"Technician accepted - performing cold transfer to extension {result['extension']}")
 
-                # Find the SIP participant (caller)
                 caller_participant = None
                 for participant in room.remote_participants.values():
                     if "sip" in participant.identity.lower():
@@ -293,13 +280,11 @@ class WarmTransferAgent(Agent):
                 if not caller_participant:
                     raise ToolError("Unable to complete transfer - caller not found")
 
-                # Perform cold transfer using SIP REFER
                 sip_domain = "pbx.techpath.cloud"
                 transfer_uri = f"sip:{result['extension']}@{sip_domain}"
 
                 logger.info(f"Performing cold transfer to {transfer_uri}")
 
-                # Execute transfer - fire-and-forget
                 asyncio.create_task(job_ctx.api.sip.transfer_sip_participant(
                     api.TransferSIPParticipantRequest(
                         room_name=room.name,
@@ -313,7 +298,6 @@ class WarmTransferAgent(Agent):
                 return f"Transferring you to the technician now."
 
             else:
-                # Technician declined or didn't answer
                 raise ToolError(
                     "Sorry, I'm not able to reach the assigned staff member at this time. "
                     "Would you like me to transfer you to the Support department instead, "
@@ -365,16 +349,13 @@ class WarmTransferAgent(Agent):
         """
         from entrypoint import CoordinatorAgent
 
-        # Sanitize reason to remove any technician names
         safe_reason = "Warm transfer completed" if "transfer" in reason.lower() else reason
 
-        # Update context
         if safe_reason:
             self.call_context.add_task(safe_reason)
         self.call_context.record_handoff("coordinator")
 
-        logger.info(f"📤 [HANDOFF TO COORDINATOR] Reason: {safe_reason}")
+        logger.info(f" [HANDOFF TO COORDINATOR] Reason: {safe_reason}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
 
-        # Return message asking if caller needs anything else
         return (CoordinatorAgent(self.call_context), "Is there anything else I can help you with today?")

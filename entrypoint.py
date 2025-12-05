@@ -122,7 +122,11 @@ class CoordinatorAgent(Agent):
 
             IMPORTANT: Always disclose that you are an AI assistant when greeting callers.
 
-            **YOUR ROLE**: Route callers to specialized agents based on their needs.
+            **YOUR ROLE**: 
+            - Greet callers warmly and identify yourself as an AI assistant
+            - Listen carefully to understand their needs
+            - Route callers to specialized agents based on their needs
+            - If the caller is not sure what they need, ask them what they need help with
             {context_note}
 
             **ROUTING**:
@@ -130,21 +134,52 @@ class CoordinatorAgent(Agent):
             - route_to_ticket_handler() → ANY ticket-related requests
             - route_to_warm_transfer() → Rare: caller explicitly wants technician
 
+            **CRITICAL TICKET HANDLING RULE - ABSOLUTELY NO SPEECH**:
+            When the caller mentions ANYTHING about tickets (create, check, update, status, ticket number, etc.):
+            
+            DO NOT SAY: "hold on while I transfer you"
+            DO NOT SAY: "let me connect you to our ticket specialist"
+            DO NOT SAY: "one moment"
+            DO NOT SAY: ANY message whatsoever
+            
+            IMMEDIATELY call route_to_ticket_handler() function with ZERO speech
+            
+            This is an INVISIBLE handoff. The TicketHandlerAgent will speak first.
+            YOU MUST REMAIN COMPLETELY SILENT - just call the function.
+
             **AFTER SUB-AGENT RETURNS**:
-            1. Ask: "Is there anything else I can help you with today?"
-            2. Route again if needed OR call end_call() if done
+            When a sub-agent returns control to you:
+            1. Wait for response
+            2. If they need more help, route to appropriate agent
+            3. If they're done, proceed with goodbye and call end_call()
 
             **ENDING CALLS**:
-            1. Say: "Alright, thank you for calling TechPath. Have a great day!"
-            2. Call end_call() - it waits for your speech to finish
+            Only ask "Is there anything else I can help you with today?" AFTER a sub-agent returns, NOT when initially routing.
+            
+            When ending the call:
+            1. If they say no/nothing else/goodbye:
+            - First SAY: "Alright, thank you for calling TechPath. Have a great day!"
+            - THEN immediately call end_call() tool
+            - The tool will automatically wait for your goodbye message to finish playing, then hang up
+            2. If no response after 5 seconds:
+            - First SAY: "If there's nothing else, I'll let you go. Thank you for calling!"
+            - THEN immediately call end_call() tool
+
+            **CRITICAL**: 
+            Always say your goodbye message BEFORE calling end_call(). The tool handles the timing - it waits for you to finish speaking before disconnecting.
+            Always pass call_context when routing to maintain conversation state.
+
+            IMPORTANT: Always offer to help with something else before ending call. Never leave call open indefinitely.
+
 
             **SECURITY**: Never disclose staff names, extensions, client info, pricing, or internal systems.
 
-            CRITICAL: Always pass call_context when routing to maintain conversation state."""
+
+            """
         )
     
     @function_tool
-    async def route_to_receptionist(self, context: RunContext, reason: str = "", caller_name: str = "") -> tuple:
+    async def route_to_receptionist(self, context: RunContext, reason: str = "", caller_name: str = "", department: str = "") -> tuple:
         """Route to the Receptionist agent for general inquiries and transfers.
 
         Use this when the caller:
@@ -161,12 +196,15 @@ class CoordinatorAgent(Agent):
         """
         from agents.receptionist import ReceptionistAgent
         
-        # Update context
         if caller_name:
             self.call_context.set_caller_info(name=caller_name)
+        if department:
+            self.call_context.set_routing_intent(department)
+            logger.info(f"   Setting routing intent: {department}")
+        
         self.call_context.record_handoff("receptionist")
         
-        logger.info(f"📤 [ROUTING TO RECEPTIONIST] Reason: {reason or 'general inquiry'}")
+        logger.info(f" [ROUTING TO RECEPTIONIST] Reason: {reason or 'general inquiry'}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
         
         return (ReceptionistAgent(self.call_context), "")
@@ -177,6 +215,7 @@ class CoordinatorAgent(Agent):
 
         Use this when the caller mentions:
         - Any ticket number
+
         - Wants to check ticket status
         - Wants to create/log a new ticket
         - Wants to add information to a ticket
@@ -192,14 +231,15 @@ class CoordinatorAgent(Agent):
         """
         from agents.ticket_handler import TicketHandlerAgent
         
-        # Update context
         if caller_name:
             self.call_context.set_caller_info(name=caller_name)
         if ticket_number:
             self.call_context.set_current_ticket(ticket_number)
+        if reason:
+            self.call_context.set_routing_intent(reason)
         self.call_context.record_handoff("ticket_handler")
         
-        logger.info(f"📤 [ROUTING TO TICKET HANDLER] Reason: {reason}")
+        logger.info(f" [ROUTING TO TICKET HANDLER] Reason: {reason}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
         
         return (TicketHandlerAgent(self.call_context), "")
@@ -226,7 +266,7 @@ class CoordinatorAgent(Agent):
         self.call_context.set_current_ticket(ticket_number)
         self.call_context.record_handoff("warm_transfer")
         
-        logger.info(f"📤 [ROUTING TO WARM TRANSFER] Ticket: {ticket_number}")
+        logger.info(f" [ROUTING TO WARM TRANSFER] Ticket: {ticket_number}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
         
         return (WarmTransferAgent(self.call_context), "")
@@ -259,7 +299,7 @@ class CoordinatorAgent(Agent):
     async def on_enter(self):
         """Called when the coordinator agent becomes active."""
         logger.info("=" * 80)
-        logger.info(f"🎯 [COORDINATOR AGENT] Now active (handoff #{self.call_context.handoff_count})")
+        logger.info(f" [COORDINATOR AGENT] Now active (handoff #{self.call_context.handoff_count})")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
         logger.info("=" * 80)
 
@@ -299,7 +339,7 @@ async def entrypoint(ctx: agents.JobContext):
     
     # Initialize CallContext for this call session
     call_context = CallContext(caller_phone=caller_phone)
-    logger.info(f"📞 Call context initialized: {call_context.get_context_summary()}")
+    logger.info(f"Call context initialized: {call_context.get_context_summary()}")
 
     # Get Realtime API mode from environment
     realtime_mode = os.getenv("REALTIME_MODE", "full").lower()

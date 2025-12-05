@@ -12,7 +12,6 @@ import asyncio
 
 logger = logging.getLogger(__name__)
 
-# Import shared components
 from shared.instructions import SECURITY_GUARDRAILS, build_agent_instructions
 from shared.context import CallContext
 
@@ -22,7 +21,6 @@ class ReceptionistAgent(Agent):
     def __init__(self, call_context: CallContext):
         self.call_context = call_context
         
-        # Build context note
         context_note = ""
         if call_context.caller_name:
             context_note = f"Caller is {call_context.caller_name}"
@@ -36,14 +34,21 @@ class ReceptionistAgent(Agent):
                 ],
                 context_note=context_note,
                 additional_info="""
+                    **WORKFLOWS**:
+                    - Suggest the most appropriate department based on their request
+                    - Confirm the department choice with the caller before transferring
+                    - Transfer them to the correct department
+
                     **DEPARTMENTS**:
                     - Sales (301): New services, quotes, purchasing
                     - Support (351): Technical issues, IT problems
                     - Accounts (302): Billing, invoices, payments
 
-                    **CRITICAL**: Only call transfer_to_[department]() AFTER explicit confirmation.
-                    Ask "Would you like me to transfer you to [Department]?" and wait for yes/confirmation.
-                    Transfer happens silently - don't say "transferring now".
+                    **CRITICAL**:
+                    - NEVER call a transfer function until the caller has explicitly confirmed.
+                    - Ask "Would you like me to transfer you to [Department]?" and wait for yes/confirmation.
+                    - Transfer happens silently - don't say "transferring now".
+                    - If unclear whether they confirmed, ask again: "Should I transfer you to [Department]?"
 
                     After transfer, call handoff_to_coordinator() to check if caller needs anything else."""
             )
@@ -51,10 +56,39 @@ class ReceptionistAgent(Agent):
 
     async def on_enter(self):
         """Called when this agent becomes active."""
+        logger.info("[AGENT HANDOFF] ReceptionistAgent is now active")
+        logger.info(f"Context: {self.call_context.get_context_summary()}")
         logger.info("=" * 80)
-        logger.info("🎯 [AGENT HANDOFF] ReceptionistAgent is now active")
-        logger.info(f"   Context: {self.call_context.get_context_summary()}")
-        logger.info("=" * 80)
+        
+        if self.call_context.routing_intent:
+            intent = self.call_context.routing_intent.lower()
+            logger.info(f"   Auto-transfer intent detected: {intent}")
+            
+            transfer_map = {
+                "sales": ("301", "Sales"),
+                "support": ("351", "Support"),
+                "accounts": ("302", "Accounts"),
+                "billing": ("302", "Accounts"),
+                "technical": ("351", "Support"),
+            }
+            
+            if intent in transfer_map:
+                extension, department = transfer_map[intent]
+                logger.info(f"   Executing auto-transfer to {department} ({extension})")
+                
+                self.call_context.routing_intent = None
+                
+                try:
+                    await self._execute_transfer(extension, department)
+                except Exception as e:
+                    logger.error(f"Auto-transfer failed: {e}")
+                    # Let the agent handle it conversationally if auto-transfer fails
+                    await self.session.generate_reply(
+                        instructions=f"Apologize that there was an issue with the transfer to {department}. Ask if they'd like to try again.",
+                        allow_interruptions=True
+                    )
+            else:
+                logger.warning(f"   Unknown routing intent: {intent}")
 
     @function_tool
     async def transfer_to_sales(self, context: RunContext) -> str:
@@ -135,11 +169,9 @@ class ReceptionistAgent(Agent):
         try:
             logger.info(f"Initiating transfer to {department_name} (extension {extension})")
 
-            # Get job context which has room and API access
             job_ctx = get_job_context()
             room = job_ctx.room
 
-            # Get the SIP participant (the caller)
             sip_participant = None
             for participant in room.remote_participants.values():
                 if "sip" in participant.identity.lower():
@@ -151,12 +183,10 @@ class ReceptionistAgent(Agent):
                 logger.error(f"No SIP participant found in room. Remote participants: {[p.identity for p in room.remote_participants.values()]}")
                 raise ToolError("I apologize, but I'm having trouble identifying your call. Please try again.")
 
-            # Use proper SIP URI format per LiveKit documentation
             transfer_to = f"sip:{extension}@{os.getenv('VODIA_PBX_DOMAIN', 'pbx.techpath.cloud')}"
 
             logger.info(f"Attempting transfer to {department_name} with destination: {transfer_to}")
 
-            # Create transfer request
             transfer_request = api.TransferSIPParticipantRequest(
                 room_name=room.name,
                 participant_identity=sip_participant.identity,
@@ -164,11 +194,10 @@ class ReceptionistAgent(Agent):
                 play_dialtone=False
             )
 
-            # Execute transfer - fire-and-forget since transfer works but API may timeout
             asyncio.create_task(job_ctx.api.sip.transfer_sip_participant(transfer_request))
 
             logger.info(f"Transfer initiated to {department_name}: {transfer_to}")
-            return ""  # Return empty string - transfer happens silently
+            return ""
 
         except Exception as e:
             logger.error(f"Error in transfer_to_{department_name.lower()}: {str(e)}")
@@ -200,14 +229,13 @@ class ReceptionistAgent(Agent):
         """
         from agents.ticket_handler import TicketHandlerAgent
 
-        # Update context
         if caller_name:
             self.call_context.set_caller_info(name=caller_name)
         if ticket_number:
             self.call_context.set_current_ticket(ticket_number)
         self.call_context.record_handoff("ticket_handler")
 
-        logger.info(f"📤 [HANDOFF TO TICKET HANDLER]")
+        logger.info(f" [HANDOFF TO TICKET HANDLER]")
         logger.info(f"   Reason: {reason}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
 
@@ -231,13 +259,12 @@ class ReceptionistAgent(Agent):
         """
         from agents.warm_transfer import WarmTransferAgent
 
-        # Update context
         if caller_name:
             self.call_context.set_caller_info(name=caller_name)
         self.call_context.set_current_ticket(ticket_number)
         self.call_context.record_handoff("warm_transfer")
 
-        logger.info(f"📤 [HANDOFF TO WARM TRANSFER]")
+        logger.info(f" [HANDOFF TO WARM TRANSFER]")
         logger.info(f"   Ticket: {ticket_number}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
 
@@ -260,12 +287,11 @@ class ReceptionistAgent(Agent):
         """
         from entrypoint import CoordinatorAgent
         
-        # Update context
         if reason:
             self.call_context.add_task(reason)
         self.call_context.record_handoff("coordinator")
         
-        logger.info(f"📤 [HANDOFF TO COORDINATOR] Reason: {reason or 'task complete'}")
+        logger.info(f" [HANDOFF TO COORDINATOR] Reason: {reason or 'task complete'}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
         
         return (CoordinatorAgent(self.call_context), "Is there anything else I can help you with today?")

@@ -18,28 +18,28 @@ class CallContext:
     preventing the need to re-ask for information and keeping LLM prompts minimal.
     """
     
-    # === Caller Information ===
     caller_phone: str = "Unknown"
     caller_name: Optional[str] = None
     caller_company: Optional[str] = None
     
-    # === Current Conversation State ===
     current_ticket_number: Optional[str] = None
     last_ticket_created: Optional[str] = None
     tickets_discussed: List[str] = field(default_factory=list)
     
-    # === Interaction History ===
     departments_offered: List[str] = field(default_factory=list)
     tasks_completed: List[str] = field(default_factory=list)
     
-    # === Session Metadata ===
     call_start_time: datetime = field(default_factory=datetime.now)
     handoff_count: int = 0
     current_agent: str = "coordinator"
     
-    # === Additional Context ===
     notes: Dict[str, Any] = field(default_factory=dict)
+    routing_intent: Optional[str] = None
     
+    def set_routing_intent(self, intent: str):
+        """Set the routing intent for auto-transfer."""
+        self.routing_intent = intent
+
     def add_task(self, task: str):
         """Track a completed task."""
         self.tasks_completed.append(task)
