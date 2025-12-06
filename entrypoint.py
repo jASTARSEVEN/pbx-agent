@@ -4,18 +4,12 @@ from livekit import agents
 from livekit.agents import (
     NOT_GIVEN,
     Agent,
-    AgentFalseInterruptionEvent,
     AgentSession,
-    JobContext,
     JobProcess,
-    MetricsCollectedEvent,
-    ModelSettings,
-    RoomInputOptions,
     RoomOutputOptions,
     RunContext,
     WorkerOptions,
     cli,
-    metrics,
     mcp
 )
 # MultilingualModel disabled due to Windows/Python 3.13 IPC compatibility issue
@@ -30,7 +24,7 @@ import logging
 import os
 from livekit import api
 from livekit.api.twirp_client import TwirpError
-import json
+import asyncio
 
 # Import warm transfer modules
 from shared.ldap_lookup import async_lookup_extension_by_name, LDAPLookupError, NoMatchError, MultipleMatchesError
@@ -86,7 +80,6 @@ async def hangup_call():
             )
         )
     except TwirpError as e:
-        # If room doesn't exist (404), that's fine - call is already ended
         if e.code == "not_found":
             logger.info(f"Room {ctx.room.name} already deleted or doesn't exist")
         else:
@@ -99,10 +92,8 @@ class CoordinatorAgent(Agent):
     """Main coordinator agent that routes to specialized sub-agents."""
 
     def __init__(self, call_context: CallContext = None):
-        # Initialize or reuse context
         self.call_context = call_context or CallContext()
         
-        # Build context-aware greeting
         context_note = ""
         if self.call_context.handoff_count > 0:
             # This is a return from sub-agent
@@ -260,7 +251,6 @@ class CoordinatorAgent(Agent):
         """
         from agents.warm_transfer import WarmTransferAgent
         
-        # Update context
         if caller_name:
             self.call_context.set_caller_info(name=caller_name)
         self.call_context.set_current_ticket(ticket_number)
@@ -288,13 +278,11 @@ class CoordinatorAgent(Agent):
         """
         logger.info("end_call tool invoked - ending call")
 
-        # Let the agent finish speaking before hanging up
         await context.wait_for_playout()
 
-        # Hang up the call
         await hangup_call()
 
-        return ""  # Return empty string - agent already said goodbye
+        return ""
 
     async def on_enter(self):
         """Called when the coordinator agent becomes active."""
@@ -303,16 +291,13 @@ class CoordinatorAgent(Agent):
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
         logger.info("=" * 80)
 
-        # Generate context-aware greeting
         if self.call_context.handoff_count == 0:
-            # First time - initial greeting
+            await asyncio.sleep(0.15)
             await self.session.generate_reply(
                 instructions="Greet the caller with: 'Thank you for calling TechPath. I'm Alix, How can I help you today?'",
                 allow_interruptions=True
             )
         else:
-            # Returning from sub-agent - don't re-greet, just ask if they need more help
-            # The message is already in the handoff return tuple
             pass
 
 
@@ -321,7 +306,6 @@ async def entrypoint(ctx: agents.JobContext):
 
     logger.info(f"Agent started in room: {ctx.room.name}")
 
-    # Wait for SIP participant to get caller ID
     caller_phone = "Unknown"
     try:
         participant = await ctx.wait_for_participant()
@@ -333,37 +317,32 @@ async def entrypoint(ctx: agents.JobContext):
     except Exception as e:
         logger.warning(f"Could not get participant info: {e}")
 
-    # Store caller phone in a global context for tools to access
     global _current_caller_phone
     _current_caller_phone = caller_phone
     
-    # Initialize CallContext for this call session
     call_context = CallContext(caller_phone=caller_phone)
     logger.info(f"Call context initialized: {call_context.get_context_summary()}")
 
-    # Get Realtime API mode from environment
     realtime_mode = os.getenv("REALTIME_MODE", "full").lower()
     logger.info(f"Realtime API mode: {realtime_mode}")
 
-    # Configure the voice pipeline based on REALTIME_MODE
+    tuned_vad = TurnDetection(
+        type="server_vad",
+        threshold=0.35,              
+        prefix_padding_ms=300,
+        silence_duration_ms=700,    
+        create_response=True,
+        interrupt_response=True,
+    )
+
     if realtime_mode == "hybrid":
-        # HYBRID MODE: Realtime API for understanding + Separate TTS for output
-        # Best audio quality, slightly slower than full mode
         logger.info("Using Realtime API with separate TTS (hybrid mode)")
         session = AgentSession(
             llm=openai.realtime.RealtimeModel(
                 modalities=["text"],  # Text-only mode - use separate TTS for audio output
                 temperature=0.8,  # Realtime uses 0.6-1.2 range (default 0.8)
-                turn_detection=TurnDetection(
-                    type="server_vad",
-                    threshold=0.5,  # Higher = requires louder audio
-                    prefix_padding_ms=300,  # Audio before speech
-                    silence_duration_ms=500,  # Silence to detect end of speech
-                    create_response=True,
-                    interrupt_response=True,
-                ),
+                turn_detection=tuned_vad,
             ),
-            # Use OpenAI TTS (same as traditional pipeline) for better telephony audio quality
             tts=openai.TTS(
                 model=os.getenv("LIVEKIT_TTS_MODEL", "tts-1"),
                 voice=os.getenv("LIVEKIT_TTS_VOICE", "marin"),
@@ -372,29 +351,25 @@ async def entrypoint(ctx: agents.JobContext):
             # mcp_servers=[mcp.MCPServerHTTP(url="http://localhost:8089/mcp",)],
         )
     else:
-        # FULL MODE: Realtime API handles everything (default)
-        # Fastest response times, built-in TTS
         logger.info("Using Realtime API with built-in TTS (full mode)")
         session = AgentSession(
             llm=openai.realtime.RealtimeModel(
-                voice=os.getenv("LIVEKIT_TTS_VOICE", "marin"),  # Options: alloy, echo, shimmer, coral, sage, verse
-                temperature=0.8,  # Realtime uses 0.6-1.2 range (default 0.8)
-                turn_detection=TurnDetection(
-                    type="server_vad",
-                    threshold=0.5,  # Higher = requires louder audio
-                    prefix_padding_ms=300,  # Audio before speech
-                    silence_duration_ms=500,  # Silence to detect end of speech
-                    create_response=True,
-                    interrupt_response=True,
-                ),
+                voice=os.getenv("LIVEKIT_TTS_VOICE", "marin"),   
+                temperature=0.8,  
+                turn_detection=tuned_vad,
             ),
-            # ConnectWise MCP Server integration
             mcp_servers=[
                 mcp.MCPServerHTTP(url="http://127.0.0.1:8089/mcp")
             ],
         )
     
-    # Start the session with context-aware coordinator
+    # original_generate = session.generate_reply
+    # async def safe_generate(*args, **kwargs):
+    #     await asyncio.sleep(0.15)
+    #     return await original_generate(*args, **kwargs)
+
+    # session.generate_reply = safe_generate
+
     await session.start(
         room=ctx.room,
         agent=CoordinatorAgent(call_context),
@@ -405,8 +380,9 @@ async def entrypoint(ctx: agents.JobContext):
         # ),
         room_output_options=RoomOutputOptions(transcription_enabled=True),
     )
-    
-    # Handle session events
+    #volume boost
+    if hasattr(session, 'output') and hasattr(session.output, 'set_audio_gain'):
+        session.output.set_audio_gain(2.0)
     @session.on("agent_state_changed")
     def on_state_changed(ev):
         """Log agent state changes."""
@@ -428,9 +404,7 @@ if __name__ == "__main__":
         WorkerOptions(
             entrypoint_fnc=entrypoint,
             prewarm_fnc=prewarm,
-            # keep default WorkerType.ROOM unless you truly want per-publisher processes
             worker_type=WorkerType.ROOM,
-            # IMPORTANT: give your worker a name for dispatch matching
             agent_name=os.getenv("AGENT_NAME", "*"),
         )
     )
