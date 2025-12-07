@@ -32,10 +32,20 @@ class CallContext:
     call_start_time: datetime = field(default_factory=datetime.now)
     handoff_count: int = 0
     current_agent: str = "coordinator"
-    
-    notes: Dict[str, Any] = field(default_factory=dict)
     routing_intent: Optional[str] = None
     
+    metadata: Dict[str, Any] = field(default_factory=dict)
+    key_points: List[str] = field(default_factory=list)
+
+    def update_activity(self):
+        """Update last activity timestamp."""
+        self.last_activity = datetime.now()
+
+    def add_key_point(self, point: str):
+        """Add a key conversation point for handoff context."""
+        self.key_points.append(point)
+        self.update_activity()
+
     def set_routing_intent(self, intent: str):
         """Set the routing intent for auto-transfer."""
         self.routing_intent = intent

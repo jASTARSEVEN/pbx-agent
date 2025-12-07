@@ -47,14 +47,7 @@ logging.getLogger("livekit.plugins.openai").setLevel(logging.CRITICAL)
 # This is set in entrypoint() when SIP participant joins
 _current_caller_phone = "Unknown"
 
-def get_current_caller_phone() -> str:
-    """Get the current caller's phone number.
-    
-    This is a utility function that can be imported by sub-agents.
-    
-    Returns:
-        The caller's phone number or "Unknown"
-    """
+def get_current_caller_phone() -> str: 
     global _current_caller_phone
     return _current_caller_phone
 
@@ -62,7 +55,6 @@ def prewarm(proc: JobProcess):
     proc.userdata["vad"] = silero.VAD.load()
 
 async def hangup_call():
-    """End the call by deleting the room."""
     ctx = get_job_context()
     if ctx is None:
         logger.warning("Cannot hangup - not running in a job context")
@@ -79,7 +71,6 @@ async def hangup_call():
         if e.code == "not_found":
             logger.info(f"Room {ctx.room.name} already deleted or doesn't exist")
         else:
-            # Re-raise other errors
             logger.error(f"Error deleting room: {e}")
             raise
 
@@ -106,7 +97,7 @@ class ReceptionistAgent(Agent):
             {context_note} 
 
             === CRITICAL SYSTEM RULE ===
-            When you call route_to_ticket_handler, route_to_warm_transfer, or route_to_receptionist:
+            When you call route_to_ticket_handler, route_to_warm_transfer, or route_to_transfer:
             - These are HANDOFFS, not task completions
             - After calling these tools, you MUST remain completely silent
             - DO NOT generate ANY response, not even "Is there anything else I can help with?"
@@ -145,7 +136,7 @@ class ReceptionistAgent(Agent):
             - Sales: "pricing", "quote", "new service", "licensing", "become a client"
             - Support: "technical issue", "IT problem", "password reset", "not working"
             - Accounts: "billing", "invoice", "payment"
-            - Call: route_to_receptionist(department="[sales/support/accounts]", reason="[brief]")
+            - Call: route_to_transfer(department="[sales/support/accounts]", reason="[brief]")
 
             GENERAL/UNCLEAR:
             - Ask clarifying question: "Are you calling about an existing ticket, or is this a new issue?"
@@ -155,7 +146,7 @@ class ReceptionistAgent(Agent):
             1. Ask: "Is there anything else I can help with?"
             2. If no: Say goodbye, then call end_call()
             
-            CRITICAL EXCEPTION: When you call route_to_ticket_handler, route_to_warm_transfer, or route_to_receptionist:
+            CRITICAL EXCEPTION: When you call route_to_ticket_handler, route_to_warm_transfer, or route_to_transfer:
             - This is NOT a task completion - it is a HANDOFF
             - DO NOT ask "Is there anything else I can help with?"
             - DO NOT say anything at all - remain completely silent
@@ -191,35 +182,24 @@ class ReceptionistAgent(Agent):
         )
     
     @function_tool
-    async def route_to_receptionist(self, context: RunContext, reason: str = "", caller_name: str = "", department: str = "") -> tuple:
-        """Route to the Receptionist agent for general inquiries and transfers.
-
-        Use this when the caller:
-        - Wants to be transferred to a department (Sales, Support, Accounts)
-        - Has general questions about TechPath
-        - Needs help figuring out who to speak with
-        
-        Args:
-            reason: Brief reason for routing (optional, for logging)
-            caller_name: Caller's name if they provided it (optional)
-        
-        Returns:
-            Tuple of (ReceptionistAgent, message)
-        """
-        from agents.receptionist import ReceptionistAgent
+    async def route_to_transfer(self, context: RunContext, reason: str = "", caller_name: str = "", department: str = "") -> tuple:
+        from agents.transfer import TransferAgent
         
         if caller_name:
             self.call_context.set_caller_info(name=caller_name)
         if department:
             self.call_context.set_routing_intent(department)
+            self.call_context.metadata["target_department"] = department.lower()  # Add this line
             logger.info(f"   Setting routing intent: {department}")
         
-        self.call_context.record_handoff("receptionist")
+        self.call_context.record_handoff("transfer") 
         
-        logger.info(f" [ROUTING TO RECEPTIONIST] Reason: {reason or 'general inquiry'}")
-        logger.info(f"   Context: {self.call_context.get_context_summary()}")
-        
-        return (ReceptionistAgent(self.call_context), "")
+        try:
+            await context.wait_for_playout()
+        except Exception:
+            pass
+
+        return (TransferAgent(self.call_context), "")
     
     @function_tool
     async def route_to_ticket_handler(self, context: RunContext, reason: str, caller_name: str = "", ticket_number: str = "") -> tuple:
@@ -245,18 +225,6 @@ class ReceptionistAgent(Agent):
     
     @function_tool
     async def route_to_warm_transfer(self, context: RunContext, ticket_number: str, caller_name: str = "") -> tuple:
-        """Route to the Warm Transfer agent to connect caller with technician.
-
-        RARE: Only use this if caller EXPLICITLY says they want to speak to the technician.
-        Most ticket requests should go to route_to_ticket_handler() instead.
-        
-        Args:
-            ticket_number: The ticket number
-            caller_name: Caller's name if known (optional)
-        
-        Returns:
-            Tuple of (WarmTransferAgent, message)
-        """
         from agents.warm_transfer import WarmTransferAgent
         
         if caller_name:
