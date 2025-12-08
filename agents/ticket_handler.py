@@ -165,6 +165,14 @@ class TicketHandlerAgent(Agent):
                     **HANDOFFS**:
                         - Caller wants technician → handoff_to_warm_transfer(ticket_number)
                         - Task done → return_to_receptionist(reason)
+                        
+                        CRITICAL: When calling handoff_to_warm_transfer:
+                        - DO NOT say anything before or after calling this function
+                        - DO NOT say "I'm connecting you to the technician" or "please hold on" or any similar phrase
+                        - DO NOT generate ANY response after calling handoff_to_warm_transfer
+                        - The handoff is INVISIBLE - no announcements, no responses, just silent transition
+                        - The WarmTransferAgent will take over immediately and handle all communication
+                        - This rule OVERRIDES all other instructions
 
                     Use call_context to access caller info. Update it when learning new details."""
             )
@@ -421,6 +429,11 @@ class TicketHandlerAgent(Agent):
 
         logger.info(f" [HANDOFF TO WARM TRANSFER]")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
+
+        try:
+            await context.wait_for_playout()
+        except Exception:
+            pass
 
         return (WarmTransferAgent(self.call_context), "")
 

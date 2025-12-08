@@ -119,6 +119,7 @@ class ReceptionistAgent(Agent):
             TICKET OPERATIONS (hand off to Ticket Agent):
             - "ticket number", "check status", "update", "add note", "create ticket"
             - Call: route_to_ticket_handler(reason="[brief summary]")
+            - CRITICAL: DO NOT say anything BEFORE calling route_to_ticket_handler. Do NOT say "I'll transfer you" or "Let me connect you" or "Thanks for calling" or ANY other phrase. Just call the tool immediately when you detect the intent.
             - CRITICAL: After calling route_to_ticket_handler, DO NOT generate ANY response. Do NOT say anything. 
               Do NOT say "I'm on it" or "Is there anything else" or ANY other phrase. 
               Do NOT follow the "ENDING CALLS" rule - routing is NOT task completion.
