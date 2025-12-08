@@ -46,7 +46,12 @@ class TransferAgent(Agent):
                     - Always confirm before transferring
                     - If caller changes their mind, hand back to receptionist
                     - If transfer fails, apologize and offer to try again or take a message
-                    - Keep it brief - confirm and transfer, that's it """
+                    - Keep it brief - confirm and transfer, that's it 
+
+                    === ENDING CALLS ===
+                    After any task completes (BUT NOT when routing/handoff occurs):
+                    1. Ask: "Is there anything else I can help with?"
+                    2. If no: Say goodbye, then call return_to_receptionist() """
         )
 
     async def on_enter(self): 

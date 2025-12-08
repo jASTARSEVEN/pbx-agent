@@ -88,7 +88,7 @@ class TicketHandlerAgent(Agent):
                         - Extract ticket ID from response (response.id)
                         - Tell caller: "I've created ticket #[ID] for you"
                         - Ask if they need immediate help or can wait for callback
-                        - If immediate: Transfer to Support (351)
+                        - If immediate: call handoff_to_transfer("support")
                         - If can wait: Confirm technician will follow up
                         - DO NOT say "all set", "done", "finished", or similar completion phrases
                         - DO NOT call return_to_receptionist immediately after ticket creation
@@ -418,6 +418,14 @@ class TicketHandlerAgent(Agent):
 
         
         return (ReceptionistAgent(self.call_context), "")
+
+    @function_tool
+    async def handoff_to_transfer(self, context: RunContext, reason: str = "") -> tuple:
+        from agents.transfer import TransferAgent
+        logger.info(f"Handoff to transfer agent support")
+        
+        self.call_context.metadata["target_department"] = "support"
+        return (TransferAgent(self.call_context), "transfer support team now.")
  
     @function_tool
     async def handoff_to_warm_transfer(self, context: RunContext, ticket_number: str = "") -> tuple: 

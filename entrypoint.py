@@ -146,6 +146,14 @@ class ReceptionistAgent(Agent):
             - Support: "technical issue", "IT problem", "password reset", "not working"
             - Accounts: "billing", "invoice", "payment"
             - Call: route_to_transfer(department="[sales/support/accounts]", reason="[brief]")
+            - CRITICAL: DO NOT say anything BEFORE calling route_to_transfer. Do NOT say "I'll transfer you" or "Let me connect you" or "Thanks for calling" or ANY other phrase. Just call the tool immediately when you detect the intent.
+            - CRITICAL: After calling route_to_transfer, DO NOT generate ANY response. Do NOT say anything. 
+              Do NOT say "I'm on it" or "Is there anything else" or ANY other phrase. 
+              Do NOT follow the "ENDING CALLS" rule - routing is NOT task completion.
+              Remain completely silent. The new agent will take over immediately.
+            - The handoff is INVISIBLE - no announcements, no responses, just silent transition.
+            - ABSOLUTELY NO RESPONSE AFTER CALLING THIS TOOL - NOT EVEN A SINGLE WORD.
+            - This overrides ALL other instructions including "ENDING CALLS" section.
 
             GENERAL/UNCLEAR:
             - Ask clarifying question: "Are you calling about an existing ticket, or is this a new issue?"
@@ -274,11 +282,8 @@ class ReceptionistAgent(Agent):
         return ""
 
     async def on_enter(self):
-        """Called when the coordinator agent becomes active."""
-        logger.info("=" * 80)
-        logger.info(f" [COORDINATOR AGENT] Now active (handoff #{self.call_context.handoff_count})")
+        logger.info(f" [Receptionist AGENT] Now active (handoff #{self.call_context.handoff_count})")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
-        logger.info("=" * 80)
 
         if self.call_context.handoff_count == 0:
             await asyncio.sleep(0.15)
@@ -286,7 +291,7 @@ class ReceptionistAgent(Agent):
                 instructions="Greet the caller with: 'Thank you for calling TechPath. I'm Alix, How can I help you today?'",
                 allow_interruptions=True
             )
-        else:
+        else:   
             pass
 
 
