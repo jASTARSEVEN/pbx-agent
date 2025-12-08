@@ -1,10 +1,3 @@
-"""
-TechPath PBX Receptionist Agent
-
-This agent handles transfers to appropriate departments.
-"""
-
-import string
 from livekit.agents import Agent, RunContext, function_tool, ToolError, get_job_context
 from livekit import api
 import logging
@@ -46,9 +39,8 @@ class TransferAgent(Agent):
                     - Accounts : Billing, invoices, payments
 
                     === WORKFLOW ===
-                    1. Confirm the transfer: "I'll transfer you to [Department] now. One moment please."
-                    2. Call the transfer function: transfer_to_department(department="[sales/support/accounts]")
-                    3. The transfer happens silently - don't say anything after calling the function
+                    1. Call the transfer function: transfer_to_department(department="[sales/support/accounts]")
+                    2. The transfer happens silently - don't say anything after calling the function
 
                     === RULES ===
                     - Always confirm before transferring

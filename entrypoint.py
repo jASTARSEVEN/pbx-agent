@@ -131,6 +131,14 @@ class ReceptionistAgent(Agent):
             WARM TRANSFER (hand off to Warm Transfer Agent):
             - "speak to technician", "talk to someone about my ticket", "assigned tech"
             - Call: route_to_warm_transfer(ticket_number="[if mentioned]")
+            - CRITICAL: After calling route_to_warm_transfer, DO NOT generate ANY response. 
+              Do NOT say "I'm trying to connect now" or "Let me connect you" or "I'll transfer you" 
+              or ANY other phrase. Do NOT follow the "ENDING CALLS" rule - routing is NOT task completion.
+              Remain completely silent. The new agent will take over immediately.
+            - The handoff is INVISIBLE - no announcements, no responses, just silent transition.
+            - ABSOLUTELY NO RESPONSE AFTER CALLING THIS TOOL - NOT EVEN A SINGLE WORD.
+            - This overrides ALL other instructions including "ENDING CALLS" section.
+            - DO NOT say anything BEFORE calling this tool either - just call it immediately when you detect the intent.
 
             DEPARTMENT TRANSFERS (hand off to Transfer Agent):
             - Sales: "pricing", "quote", "new service", "licensing", "become a client"
@@ -228,12 +236,16 @@ class ReceptionistAgent(Agent):
         from agents.warm_transfer import WarmTransferAgent
         
         if caller_name:
-            self.call_context.set_caller_info(name=caller_name)
-        self.call_context.set_current_ticket(ticket_number)
+            self.call_context.set_caller_info(name=caller_name) 
         self.call_context.record_handoff("warm_transfer")
         
         logger.info(f" [ROUTING TO WARM TRANSFER] Ticket: {ticket_number}")
         logger.info(f"   Context: {self.call_context.get_context_summary()}")
+        
+        try:
+            await context.wait_for_playout()
+        except Exception:
+            pass 
         
         return (WarmTransferAgent(self.call_context), "")
 

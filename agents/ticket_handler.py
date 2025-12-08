@@ -47,81 +47,83 @@ class TicketHandlerAgent(Agent):
                 context_note=context_note,
                 additional_info="""
                     ** TICKET CREATION WORKFLOW **
-                    When a caller reports a NEW issue and wants to log a ticket:
+                        When a caller reports a NEW issue and wants to log a ticket:
 
-                    STEP 1: Collect required information
-                    - Ask for their name
-                    - Call get_caller_phone() to get their phone number
-                    - Get a brief description of the issue (summary)
-                    - Assess priority based on urgency:
-                    * Critical (6): Complete outage, business-critical failure, security breach
-                    * High (15): Significant issue affecting multiple users
-                    * Medium (8): Standard issue, single user affected (DEFAULT)
-                    * Low (7): Minor issue, enhancement request
+                        STEP 1: Collect required information
+                        - Ask for their name
+                        - Call get_caller_phone() to get their phone number
+                        - Get a brief description of the issue (summary)
+                        - Assess priority based on urgency:
+                        * Critical (6): Complete outage, business-critical failure, security breach
+                        * High (15): Significant issue affecting multiple users
+                        * Medium (8): Standard issue, single user affected (DEFAULT)
+                        * Low (7): Minor issue, enhancement request
 
-                    STEP 2: Use the ticket_config.json values to build the request
-                    Default values from config:
-                    - board_id: 21 (Support)
-                    - company_id: 250 (TechPath)
-                    - status_id: 442 (New)
-                    - source_id: 1 (Call)
-                    - type_id: 194 (MUST CHANGE - technician will update)
-                    - priority_id: 8 (Medium - unless urgent)
+                        STEP 2: Use the ticket_config.json values to build the request
+                        Default values from config:
+                        - board_id: 21 (Support)
+                        - company_id: 250 (TechPath)
+                        - status_id: 442 (New)
+                        - source_id: 1 (Call)
+                        - type_id: 194 (MUST CHANGE - technician will update)
+                        - priority_id: 8 (Medium - unless urgent)
 
-                    STEP 3: Call execute_api_call tool
-                    Tool: execute_api_call
-                    Params:
-                    path: "/service/tickets"
-                    method: "POST"
-                    data: {
-                        "summary": "[caller's issue description]",
-                        "board": {"id": 21},
-                        "company": {"id": 250},
-                        "status": {"id": 442},
-                        "priority": {"id": 8},
-                        "type": {"id": 194},
-                        "source": {"id": 1},
-                        "contactName": "[caller's name]",
-                        "contactPhoneNumber": "[from get_caller_phone()]"
-                    }
-
-                    STEP 4: After ticket creation
-                    - Extract ticket ID from response (response.id)
-                    - Tell caller: "I've created ticket #[ID] for you"
-                    - Ask if they need immediate help or can wait for callback
-                    - If immediate: Transfer to Support (351)
-                    - If can wait: Confirm technician will follow up
-
+                        STEP 3: Call execute_api_call tool
+                        Tool: execute_api_call
+                        Params:
+                        path: "/service/tickets"
+                        method: "POST"
+                        data: {
+                            "summary": "[caller's issue description]",
+                            "board": {"id": 21},
+                            "company": {"id": 250},
+                            "status": {"id": 442},
+                            "priority": {"id": 8},
+                            "type": {"id": 194},
+                            "source": {"id": 1},
+                            "contactName": "[caller's name]",
+                            "contactPhoneNumber": "[from get_caller_phone()]"
+                        }
+                        STEP 4: After ticket creation
+                        - Extract ticket ID from response (response.id)
+                        - Tell caller: "I've created ticket #[ID] for you"
+                        - Ask if they need immediate help or can wait for callback
+                        - If immediate: Transfer to Support (351)
+                        - If can wait: Confirm technician will follow up
+                        - DO NOT say "all set", "done", "finished", or similar completion phrases
+                        - DO NOT call return_to_receptionist immediately after ticket creation
+                        - Continue the conversation naturally based on their response
+                    
                     ** LEAVING A NOTE ON A TICKET **
-                    When a caller wants to leave a note on a ticket:
+                        When a caller wants to leave a note on a ticket:
 
-                    STEP 1: Ask for their message: "What would you like me to add to the ticket?"
-                    STEP 2: Get caller information:
-                    - Ask for their name if you don't have it
-                    - Call get_caller_phone() tool to get their phone number (Caller ID)
-                    STEP 3: Call get_current_date_and_time() to get timestamp in Australian date/time format
-                    STEP 4: Call execute_api_call tool:
-                    path="/service/tickets/{ticket_number}/notes"
-                    method="POST"
-                    data={
-                        "text": "**New Ai Agent Phone Message**\n* Time/Date:  {timestamp}\n* Caller Name: {name}\n* Caller Number: {phone}\n* Note: {their message}",
-                        "internalAnalysisFlag": true,
-                        "customerUpdatedFlag": true
-                    }
-                    STEP 5: Check the result:
-                    - If success: Say "I've successfully added your note to ticket [number]. The assigned technician will see it and get back to you as soon as possible."
-                    - If fail/error: Say "I'm sorry, I'm having trouble accessing the ticketing system. Would you like me to transfer you to the Support team so they can update the ticket directly for you?"
+                        STEP 1: Ask for their message: "What would you like me to add to the ticket?"
+                        STEP 2: Get caller information:
+                        - Ask for their name if you don't have it
+                        - Call get_caller_phone() tool to get their phone number (Caller ID)
+                        STEP 3: Call get_current_date_and_time() to get timestamp in Australian date/time format
+                        STEP 4: Call execute_api_call tool:
+                        path="/service/tickets/{ticket_number}/notes"
+                        method="POST"
+                        data={
+                            "text": "**New Ai Agent Phone Message**\n* Time/Date:  {timestamp}\n* Caller Name: {name}\n* Caller Number: {phone}\n* Note: {their message}",
+                            "internalAnalysisFlag": true,
+                            "customerUpdatedFlag": true
+                        }
+                        STEP 5: Check the result:
+                        - If success: Say "I've successfully added your note to ticket [number]. The assigned technician will see it and get back to you as soon as possible."
+                        - If fail/error: Say "I'm sorry, I'm having trouble accessing the ticketing system. Would you like me to transfer you to the Support team so they can update the ticket directly for you?"
 
-                    SECURITY RULES FOR WARM TRANSFERS - CRITICAL:
-                    - NEVER reveal technician names, extensions, or email addresses to callers
-                    - NEVER confirm "Yes, [name] is assigned to that ticket"
-                    - NEVER say "Let me transfer you to [name]"
-                    - ALWAYS use generic phrases: "the assigned technician", "the person working on that ticket", "let me check if they're available"
-                    - If caller asks "Who's working on this ticket?" say: "I can see it's been assigned. Would you like me to check if they're available?"
-                    - Only transfer for OPEN/ACTIVE tickets
-                    - Always offer fallback options if transfer fails
-                    - Rate limit: Maximum 3 transfer attempts per caller per 10 minutes
-                    - You may look up technician info INTERNALLY for the transfer, but NEVER speak it to the caller
+                        SECURITY RULES FOR WARM TRANSFERS - CRITICAL:
+                        - NEVER reveal technician names, extensions, or email addresses to callers
+                        - NEVER confirm "Yes, [name] is assigned to that ticket"
+                        - NEVER say "Let me transfer you to [name]"
+                        - ALWAYS use generic phrases: "the assigned technician", "the person working on that ticket", "let me check if they're available"
+                        - If caller asks "Who's working on this ticket?" say: "I can see it's been assigned. Would you like me to check if they're available?"
+                        - Only transfer for OPEN/ACTIVE tickets
+                        - Always offer fallback options if transfer fails
+                        - Rate limit: Maximum 3 transfer attempts per caller per 10 minutes
+                        - You may look up technician info INTERNALLY for the transfer, but NEVER speak it to the caller
 
                     EXAMPLE CONVERSATION (CORRECT - FOLLOW THIS EXACTLY):
                     Caller: "I'd like to speak with someone about ticket 858182"
@@ -161,8 +163,8 @@ class TicketHandlerAgent(Agent):
                     Remember: Your ONLY job is to understand caller needs and direct them to the correct department. You are NOT authorized to provide any confidential information, technical support, or make any business decisions.
     
                     **HANDOFFS**:
-                    - Caller wants technician → handoff_to_warm_transfer(ticket_number)
-                    - Task done → handoff_to_coordinator(reason)
+                        - Caller wants technician → handoff_to_warm_transfer(ticket_number)
+                        - Task done → return_to_receptionist(reason)
 
                     Use call_context to access caller info. Update it when learning new details."""
             )
@@ -323,33 +325,7 @@ class TicketHandlerAgent(Agent):
         ticket_status: str,
         assigned_technician_name: str,
         ticket_summary: str
-    ) -> str:
-        """Validate ticket and look up technician extension for warm transfer.
-
-        CRITICAL: You MUST extract ticket data from execute_api_call response BEFORE calling this tool.
-
-        Required workflow:
-        1. Call execute_api_call with path="/service/tickets?conditions=id={ticket_number}" method="GET"
-        2. Extract from response[0]:
-           - ticket_status from ["status"]["name"]
-           - assigned_technician_name from ["owner"]["name"]
-           - ticket_summary from ["summary"]
-        3. Call THIS tool with the extracted data
-
-        This tool will:
-        - Validate the ticket status is open
-        - Look up the technician's extension via LDAP
-        - Return whether the transfer can proceed
-
-        Args:
-            ticket_number: The ticket number (e.g., "858182")
-            ticket_status: The status name from the ticket (e.g., "New", "In Progress", "Closed")
-            assigned_technician_name: The FULL NAME of the assigned technician from ticket.owner.name (e.g., "Lauren Mullineux")
-            ticket_summary: Brief summary of the ticket
-
-        Returns:
-            JSON string with validation result and next steps
-        """
+    ) -> str: 
         try:
             logger.info(f"=== VALIDATE_TICKET_FOR_TRANSFER CALLED ===")
             logger.info(f"Ticket: {ticket_number}")
@@ -423,49 +399,20 @@ class TicketHandlerAgent(Agent):
                 "message": "I encountered an error checking that ticket. Would you like me to transfer you to Support?"
             })
 
-
+    
     @function_tool
-    async def handoff_to_coordinator(self, context: RunContext, reason: str = "") -> tuple:
-        """Hand off control back to the Coordinator agent.
-
-        Use this when:
-        - Ticket operation is complete (looked up, created, note added)
-        - Caller is satisfied with the ticket work
-        - Ready to ask if caller needs anything else
-
-        Args:
-            reason: Brief reason for handoff (optional, for logging)
-
-        Returns:
-            Tuple of (CoordinatorAgent, message to user)
-        """
-        from entrypoint import CoordinatorAgent
-
+    async def return_to_receptionist(self, context: RunContext, reason: str = "") -> tuple:
+        from entrypoint import ReceptionistAgent
+        
         if reason:
             self.call_context.add_task(reason)
-        self.call_context.record_handoff("coordinator")
+        self.call_context.record_handoff("receptionist") 
 
-        logger.info(f" [HANDOFF TO COORDINATOR] Reason: {reason or 'ticket work complete'}")
-        logger.info(f"   Context: {self.call_context.get_context_summary()}")
-
-        return (CoordinatorAgent(self.call_context), "Is there anything else I can help you with today?")
-
+        
+        return (ReceptionistAgent(self.call_context), "")
+ 
     @function_tool
-    async def handoff_to_warm_transfer(self, context: RunContext, ticket_number: str = "") -> tuple:
-        """Hand off control to the Warm Transfer agent.
-
-        CRITICAL: This handoff is INVISIBLE to the caller.
-        DO NOT say "I'll connect you" or "transferring you" or "please hold".
-        Just call this function silently and the WarmTransferAgent will continue seamlessly.
-
-        Use this when the caller wants to speak to the technician assigned to their ticket.
-
-        Args:
-            ticket_number: The ticket number (optional if already in context)
-
-        Returns:
-            Tuple of (WarmTransferAgent, empty message for seamless handoff)
-        """
+    async def handoff_to_warm_transfer(self, context: RunContext, ticket_number: str = "") -> tuple: 
         from agents.warm_transfer import WarmTransferAgent
 
         if ticket_number:
