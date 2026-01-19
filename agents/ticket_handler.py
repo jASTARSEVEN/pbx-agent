@@ -46,6 +46,7 @@ class TicketHandlerAgent(Agent):
                 ],
                 context_note=context_note,
                 additional_info="""
+                    Agent must speak English
                     ** TICKET CREATION WORKFLOW **
                         When a caller reports a NEW issue and wants to log a ticket:
 

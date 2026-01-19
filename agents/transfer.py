@@ -48,10 +48,12 @@ class TransferAgent(Agent):
                     - If transfer fails, apologize and offer to try again or take a message
                     - Keep it brief - confirm and transfer, that's it 
 
-                    === ENDING CALLS ===
-                    After any task completes (BUT NOT when routing/handoff occurs):
-                    1. Ask: "Is there anything else I can help with?"
-                    2. If no: Say goodbye, then call return_to_receptionist() """
+                   === RETURNING TO RECEPTIONIST ===
+                    When calling return_to_receptionist:
+                    - DO NOT say goodbye or any farewell message
+                    - DO NOT say "Thank you for calling TechPath" or similar phrases
+                    - Just call return_to_receptionist(reason="[reason]") silently
+                    - The ReceptionistAgent will handle ending the call """
         )
 
     async def on_enter(self): 
